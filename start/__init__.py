@@ -17,5 +17,6 @@ def blog_init():
     from app.blog import views as blog
     app.register_blueprint(blog.bp)
     # 注册模型
+    from app.admin import models
     from app.blog import models
     return app
