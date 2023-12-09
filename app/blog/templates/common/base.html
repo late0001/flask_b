@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" href="{{ url_for("blog.static",filename='layui/css/layui.css') }}">
+    <link rel="stylesheet" href="{{ url_for("blog.static",filename='css/main.css') }}">
+    <script type="text/javascript" src="{{ url_for('blog.static', filename='layui/layui.js') }}"></script>
+
+</head>
+<body>
+<script type="text/javascript" src="{{ url_for('blog.static', filename='js/canvas-nest.js') }}" color="18,214,120"
+        opacity="0.7" count="600"></script>
+{% block body %}
+    {% block header %}
+        {#    导航栏     #}
+        <header class="header">
+            <div class="layui-container">
+                <div class="logopic">
+                    <a href="/app/blog/static">
+                        <img src="{{ url_for("blog.static",filename='imgs/headlogo.png') }}" alt="logo">
+                    </a>
+                </div>
+                <a href="/app/blog/static" class="logo">
+                    <h2>K_Blog</h2>
+                </a>
+                <span>不断地学习与创新</span>
+                <ul class="layui-nav layui-layout-right">
+                    <li class="layui-nav-item"><a href="#">首页</a></li>
+                    <li class="layui-nav-item"><a href="#">归档</a></li>
+                    <li class="layui-nav-item"><a href="#">笔记</a></li>
+                    <li class="layui-nav-item"><a href="#">留言</a></li>
+                    <li class="layui-nav-item"><a href="#">关于</a></li>
+                </ul>
+            </div>
+        </header>
+    {% endblock header %}
+    {% block content %}
+    {% endblock %}
+    {% block footer %}
+        <footer class="footer">
+            <p>Copyright &nbsp;&copy;&nbsp; 2023&nbsp;&nbsp;KkD</p>
+        </footer>
+    {% endblock %}
+{% endblock body %}
+</body>
+</html>

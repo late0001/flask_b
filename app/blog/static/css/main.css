@@ -1,0 +1,292 @@
+/*body 样式*/
+body {
+    background: #efeeee;
+    font-family: "Apple LiGothic Medium,Microsoft YaHei", "微软雅黑", "Arial", sans-serif;
+    font-size: 14px;
+    color: #4e4e4e;
+    -webkit-font-smoothing: antialiased;
+    -webkit-overflow-scrolling: touch;
+    line-height: 1.8em;
+    position: relative;
+    min-height: 100vh;
+}
+body::after {
+    content: '';
+    height: 60px; /* .footer 的高度 */
+    display: block;
+}
+
+/* 导航栏样式*/
+.header {
+    width: 100%;
+    height: 70px;
+    position: relative;
+    background-color: #227eaa;
+    z-index: 1000;
+    margin-bottom: 15px;
+}
+
+/*导航栏字体强制转白*/
+.header * {
+    color: #FFF !important;
+}
+
+/*logo的样式*/
+.header .logopic {
+    display: inline-block;
+    width: 70px;
+    height: 70px;
+}
+
+.header .logopic img {
+    max-width: 100%;
+    max-height: 100%;
+}
+
+/* logo标题样式*/
+.header .logo {
+    display: inline-block;
+    padding: 15px 10px;
+}
+
+/*清除导航原背景颜色*/
+.header .layui-nav {
+    background: none;
+}
+
+/*清除导航项选中后的绿条标记*/
+.header .layui-nav .layui-this:after {
+    content: none;
+}
+
+/*导航项鼠标悬停颜色*/
+.header .layui-nav .layui-nav-item a:hover {
+    color: #12caea !important;
+}
+
+/* ------------ 底部样式 ------------ */
+.footer {
+    width: 100%;
+    height: 30px;
+    padding: 16px 0;
+    color: #FFF;
+    background-color: #227eaa;
+    text-align: center;
+    margin-top: 15px;
+    position: absolute;
+    bottom: 0;
+}
+
+/* ------------ layui重写 ------------ */
+
+@media screen and (min-width: 1400px) {
+    .layui-container {
+        width: 1170px !important;
+    }
+}
+
+/*-----------搜索框-----------*/
+.side-search {
+    background-color: #fff;
+    box-sizing: border-box;
+    padding: 10px 20px;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    min-height: 40px;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.1);
+}
+
+.side-search .layui-input {
+    width: 185px;
+    height: 30px;
+    margin-right: 10px;
+}
+
+/* --- 我的信息样式 --- */
+.side-avata {
+    background-color: #fff;
+    box-sizing: border-box;
+    padding: 10px 5px;
+    border-radius: 5px;
+    min-height: 100px;
+    position: relative;
+    text-align: center;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.1);
+}
+
+.side-avata-bg {
+    margin: 0px;
+    padding: 0px;
+    width: 100%;
+}
+
+.side-avata-bg img {
+    margin: 0px;
+    padding: 0px;
+    width: 100%;
+    height: 150px;
+}
+
+#adminlogin {
+    display: inline-block;
+    position: absolute;
+    top: 112px;
+    left: 34%;
+}
+
+#adminlogin img {
+    height: 80px;
+    width: 80px;
+    border-radius: 50%;
+    border: 4px solid rgba(220, 195, 195, 0.4);
+    transition: transform 0.75s;
+}
+
+#adminlogin :hover {
+    transform: rotate(360deg);
+}
+
+
+.side-avata .nickname {
+    margin-top: 50px;
+    text-align: center;
+    color: #666;
+    font-size: 16px;
+}
+
+.side-avata .link {
+    text-align: center;
+}
+
+.side-avata .link a {
+    display: inline-block;
+    padding: 10px 20px;
+    color: #666;
+}
+
+.side-categorys {
+    background-color: #fff;
+    box-sizing: border-box;
+    padding: 10px 20px;
+    margin-top: 15px;
+    border-radius: 5px;
+    overflow: hidden;
+    min-height: 100px;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.1);
+}
+
+.side-categorys ul {
+    overflow: hidden;
+}
+
+.side-categorys ul li {
+    padding: 5px 0;
+}
+
+.side-categorys ul span {
+    float: right;
+}
+
+/* 最新文章 */
+.side-newposts {
+    background-color: #fff;
+    box-sizing: border-box;
+    padding: 10px 20px;
+    margin-top: 15px;
+    border-radius: 5px;
+    overflow: hidden;
+    border-radius: 5px;
+    min-height: 100px;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.1);
+}
+
+.side-newposts a {
+    word-break: break-all;
+}
+
+/* 标签 */
+.side-tags {
+    background-color: #fff;
+    box-sizing: border-box;
+    padding: 10px 20px;
+    margin-top: 15px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    overflow: hidden;
+    min-height: 100px;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.1);
+}
+
+.side-tags div a {
+    margin: 0 0 5px 0 !important;
+    white-space: nowrap; /*文本不换行*/
+    text-overflow: ellipsis;
+    overflow: hidden
+}
+
+/*content样式*/
+.post-card {
+    background-color: #fff;
+    box-sizing: border-box;
+    padding: 10px 20px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    min-height: 100px;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.1);
+    word-break: break-all;
+}
+
+/*文章标题颜色*/
+.post-card h2 {
+    color: #227eaa;
+    padding: 10px 0;
+    word-break: break-all;
+}
+
+/*阅读全文链接颜色*/
+.post-card .detail, .category {
+    color: #227eaa;
+}
+
+.post-msg {
+    padding: 10px 5px 7px;
+}
+
+.post-msg > span {
+    padding-right: 25px;
+}
+
+.post-msg .post-info, i {
+    color: #b9a8a8;
+}
+
+.post-msg .author {
+    color: #909399;
+}
+
+/*滚动条*/
+::-webkit-scrollbar {
+  width: 6px;
+  background: linear-gradient(
+    to bottom,
+    hsl(0deg, 100%, 50%, 0.4) 0%,
+    hsl(40deg, 100%, 50%) 20%,
+    hsl(80deg, 100%, 50%) 30%,
+    hsl(120deg, 100%, 50%) 40%,
+    hsl(180deg, 100%, 50%) 50%,
+    hsl(250deg, 100%, 50%) 80%,
+    hsl(320deg, 100%, 50%, 0.4) 100%
+  );
+  border-radius: 4px;
+}
+
+body::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    to bottom,
+    hsl(0deg, 100%, 50%, 0) 0%,
+    hsl(0deg, 100%, 100%, 0.9) 20%,
+    hsl(0deg, 100%, 100%, 0.9) 80%,
+    hsl(0deg, 100%, 50%, 0) 100%
+  );
+  border-radius: 100%;
+}
