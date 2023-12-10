@@ -9,12 +9,14 @@ body {
     line-height: 1.8em;
     position: relative;
     min-height: 100vh;
+    /*z-index: 1000;*/
 }
-body::after {
-    content: '';
-    height: 60px; /* .footer 的高度 */
-    display: block;
-}
+
+/*body::after {*/
+/*    content: '';*/
+/*    height: 60px; !* .footer 的高度 *!*/
+/*    display: block;*/
+/*}*/
 
 /* 导航栏样式*/
 .header {
@@ -22,7 +24,7 @@ body::after {
     height: 70px;
     position: relative;
     background-color: #227eaa;
-    z-index: 1000;
+    /*z-index: 1000;*/
     margin-bottom: 15px;
 }
 
@@ -36,17 +38,69 @@ body::after {
     display: inline-block;
     width: 70px;
     height: 70px;
+
 }
 
 .header .logopic img {
     max-width: 100%;
     max-height: 100%;
+
 }
 
 /* logo标题样式*/
 .header .logo {
     display: inline-block;
     padding: 15px 10px;
+    color: #0000FF; /*设置文字颜色*/
+    text-decoration: none;
+    font-size: 30px; /*设置字体大小*/
+    font-family: "微软雅黑"; /*设置字体*/
+    -webkit-animation: shines 2.4s infinite; /*设置动画*/
+}
+
+@-webkit-keyframes shines { /*创建动画*/
+    0%, 100% {
+        color: #fff;
+        text-shadow: 0 0 10px #ff5722, 0 0 10px #ff5722;
+    }
+    50% {
+        text-shadow: 0 0 10px #ff5722, 0 0 100px #ff5722;
+    }
+}
+
+
+/* 导航栏字体样式*/
+.bg {
+    display: inline-block;
+    background: #227eaa; /*设置元素背景颜色*/
+    width: 500px; /*设置元素宽度*/
+    height: 50px; /*设置元素高度*/
+    margin: 0 auto; /*设置元素外边距*/
+    padding-top: 0; /*设置元素上内边距*/
+}
+#pull_down dd a{
+    color: #2f363c !important;
+}
+
+.shine {
+    width: 1000px;
+    font-family: "Microsoft YaHei";
+    font-size: 25px;
+    text-align: center;
+    background: -webkit-linear-gradient(left, #0f0, #00f) 0 0 no-repeat; /*设置线性渐变*/
+    -webkit-background-size: 160px; /*设置背景大小*/
+    -webkit-background-clip: text; /*背景被裁剪到文字*/
+    -webkit-text-fill-color: rgba(255, 255, 255, 0.3); /*设置文字的填充颜色*/
+    -webkit-animation: shine 3s infinite; /*设置动画*/
+}
+
+@-webkit-keyframes shine { /*创建动画*/
+    0% {
+        background-position: 0 0;
+    }
+    100% {
+        background-position: 100% 100%;
+    }
 }
 
 /*清除导航原背景颜色*/
@@ -64,6 +118,22 @@ body::after {
     color: #12caea !important;
 }
 
+#audio {
+    margin: 0 15px;
+    cursor: pointer;
+
+}
+audio{
+    display: none;
+}
+
+
+#audio:hover {
+    /* 设置鼠标悬停时的样式，这里使用收缩手的样式 */
+    cursor: pointer;
+    transform: scale(1.2);
+}
+
 /* ------------ 底部样式 ------------ */
 .footer {
     width: 100%;
@@ -72,9 +142,10 @@ body::after {
     color: #FFF;
     background-color: #227eaa;
     text-align: center;
-    margin-top: 15px;
-    position: absolute;
+    margin-top: 25px;
+    position: relative;
     bottom: 0;
+    /*z-index: 100;*/
 }
 
 /* ------------ layui重写 ------------ */
@@ -83,6 +154,10 @@ body::after {
     .layui-container {
         width: 1170px !important;
     }
+}
+
+.layui-container {
+    min-height: 1200px;
 }
 
 /*-----------搜索框-----------*/
@@ -127,23 +202,26 @@ body::after {
     height: 150px;
 }
 
-#adminlogin {
+#adminlogins {
     display: inline-block;
     position: absolute;
     top: 112px;
     left: 34%;
+    /*cursor: pointer;*/
 }
 
-#adminlogin img {
+#adminlogins img {
     height: 80px;
     width: 80px;
     border-radius: 50%;
     border: 4px solid rgba(220, 195, 195, 0.4);
+
     transition: transform 0.75s;
+
 }
 
-#adminlogin :hover {
-    transform: rotate(360deg);
+#adminlogins:hover {
+    transform: rotate(360deg) !important;
 }
 
 
@@ -164,6 +242,8 @@ body::after {
     color: #666;
 }
 
+
+/* 我的文章*/
 .side-categorys {
     background-color: #fff;
     box-sizing: border-box;
@@ -215,6 +295,8 @@ body::after {
     overflow: hidden;
     min-height: 100px;
     box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.1);
+    position: absolute;
+    /*z-index: 999;*/
 }
 
 .side-tags div a {
@@ -266,27 +348,29 @@ body::after {
 
 /*滚动条*/
 ::-webkit-scrollbar {
-  width: 6px;
-  background: linear-gradient(
-    to bottom,
-    hsl(0deg, 100%, 50%, 0.4) 0%,
-    hsl(40deg, 100%, 50%) 20%,
-    hsl(80deg, 100%, 50%) 30%,
-    hsl(120deg, 100%, 50%) 40%,
-    hsl(180deg, 100%, 50%) 50%,
-    hsl(250deg, 100%, 50%) 80%,
-    hsl(320deg, 100%, 50%, 0.4) 100%
-  );
-  border-radius: 4px;
+    width: 6px;
+    background: linear-gradient(
+            to bottom,
+            hsl(0deg, 100%, 50%, 0.4) 0%,
+            hsl(40deg, 100%, 50%) 20%,
+            hsl(80deg, 100%, 50%) 30%,
+            hsl(120deg, 100%, 50%) 40%,
+            hsl(180deg, 100%, 50%) 50%,
+            hsl(250deg, 100%, 50%) 80%,
+            hsl(320deg, 100%, 50%, 0.4) 100%
+    );
+    border-radius: 4px;
 }
 
 body::-webkit-scrollbar-thumb {
-  background: linear-gradient(
-    to bottom,
-    hsl(0deg, 100%, 50%, 0) 0%,
-    hsl(0deg, 100%, 100%, 0.9) 20%,
-    hsl(0deg, 100%, 100%, 0.9) 80%,
-    hsl(0deg, 100%, 50%, 0) 100%
-  );
-  border-radius: 100%;
+    background: linear-gradient(
+            to bottom,
+            hsl(0deg, 100%, 50%, 0) 0%,
+            hsl(0deg, 100%, 100%, 0.9) 20%,
+            hsl(0deg, 100%, 100%, 0.9) 80%,
+            hsl(0deg, 100%, 50%, 0) 100%
+    );
+    border-radius: 100%;
 }
+
+

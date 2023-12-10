@@ -4,8 +4,12 @@
     <meta charset="UTF-8">
     <title>Title</title>
     <link rel="stylesheet" href="{{ url_for("blog.static",filename='layui/css/layui.css') }}">
-    <link rel="stylesheet" href="{{ url_for("blog.static",filename='css/main.css') }}">
+    <link rel="stylesheet" href="{{ url_for("blog.static",filename='css/style.css') }}">
+
     <script type="text/javascript" src="{{ url_for('blog.static', filename='layui/layui.js') }}"></script>
+    <script src="{{ url_for("blog.static",filename='js/prefixfree.min.js') }}"></script>
+    <link rel="stylesheet" href="{{ url_for("blog.static",filename='css/main.css') }}">
+
 
 </head>
 <body>
@@ -17,20 +21,44 @@
         <header class="header">
             <div class="layui-container">
                 <div class="logopic">
-                    <a href="/app/blog/static">
+                    <a href="/">
                         <img src="{{ url_for("blog.static",filename='imgs/headlogo.png') }}" alt="logo">
                     </a>
                 </div>
-                <a href="/app/blog/static" class="logo">
-                    <h2>K_Blog</h2>
+                <a href="/" class="logo">
+                    K_Blog
                 </a>
-                <span>不断地学习与创新</span>
+                <div class="bg"><span class="shine">不断地学习与创新</span></div>
+
                 <ul class="layui-nav layui-layout-right">
                     <li class="layui-nav-item"><a href="#">首页</a></li>
                     <li class="layui-nav-item"><a href="#">归档</a></li>
                     <li class="layui-nav-item"><a href="#">笔记</a></li>
                     <li class="layui-nav-item"><a href="#">留言</a></li>
                     <li class="layui-nav-item"><a href="#">关于</a></li>
+                    <li class="layui-nav-item">
+                        <a href="javascript:;">好玩的页面</a>
+                        <dl class="layui-nav-child" id="pull_down">
+                            <dd><a href="javascript:;">待添加</a></dd>
+                        </dl>
+                    </li>
+                    <li class="layui-nav-item">
+                        <a href="javascript:;"><i class="layui-icon layui-icon-music"></i>音乐</a>
+                        <dl class="layui-nav-child" id="pull_down">
+                            <dd><a href="javascript:;" onclick="playRandom()">随机播放</a></dd>
+                            <dd><a href="javascript:;" onclick="playPrevious()"><i class="layui-icon layui-icon-prev"
+                                                                                   style="color: #2f363c!important; "></i>上一首</a>
+                            </dd>
+                            <dd><a href="javascript:;" onclick="toggleAudio()"><i class="layui-icon layui-icon-play"
+                                                                                  style="color: #2f363c!important; "></i>播放暂停</a>
+                            </dd>
+                            <dd><a href="javascript:;" onclick="playNext()"><i class="layui-icon layui-icon-next"
+                                                                               style="color: #2f363c!important; "></i>下一首</a>
+                            </dd>
+                            <dd><a href="javascript:;">更新页面请先暂停音乐</a>
+                            </dd>
+                        </dl>
+                    </li>
                 </ul>
             </div>
         </header>
@@ -43,5 +71,10 @@
         </footer>
     {% endblock %}
 {% endblock body %}
+<script src="{{ url_for("blog.static",filename='js/jquery.min.js') }}"></script>
+<script src="{{ url_for("blog.static",filename='js/index.js') }}"></script>
+<script src="{{ url_for("blog.static",filename='js/main.js') }}"></script>
+
 </body>
+
 </html>
