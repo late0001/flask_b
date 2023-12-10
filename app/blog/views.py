@@ -8,3 +8,6 @@ def index():
     post = Post.query.get(1)
     # print(post.__dict__)
     return render_template("index.html", **locals())
+
+def Qingming_Riverside_Map():
+    return render_template("QingmingRiversideMap.html")

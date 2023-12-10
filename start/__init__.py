@@ -17,6 +17,7 @@ def blog_init():
     from app.blog import views as blog
     app.register_blueprint(blog.bp)
     app.add_url_rule(rule='/', endpoint='index', view_func=blog.index)
+    app.add_url_rule(rule='/QingmingRiversideMap', endpoint='QingmingRiversideMap', view_func=blog.Qingming_Riverside_Map)
     # 注册模型
     from app.admin import models
     from app.blog import models
