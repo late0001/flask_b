@@ -42,7 +42,7 @@ class Post(BaseModel):
 class Category(BaseModel):
     """分类表"""
     __tablename__ = "category_db"
-    name = db.Column(db.String(64), comment='分类名')
+    name = db.Column(db.String(64), unique=True, comment='分类名')
     posts = db.relationship('Post', backref='category')  # 文章表 1 的一方
     notes = db.relationship('Note', backref='category')  # 笔记表 1 的一方
 
@@ -51,6 +51,7 @@ class Tag(BaseModel):
     """标签表"""
     __tablename__ = "tag_db"
     name = db.Column(db.String(64), comment='标签名')
+    color = db.Column(db.String(32), comment='标签颜色')
 
 
 class Note(BaseModel):
@@ -59,6 +60,7 @@ class Note(BaseModel):
     title = db.Column(db.String(256), comment='标题')
     content_md = db.Column(db.Text, comment='markdown内容')
     content_html = db.Column(db.Text, comment='html内容')
+    read_count = db.Column(db.Integer, default=0, comment='阅读次数')
     tags = db.relationship('Tag', secondary=note_tag, backref='note')
     category_id = db.Column(db.Integer, db.ForeignKey('category_db.id'), comment='分类id')  # 分类表多的一方
     attachment = db.relationship('Attachment', backref='note')  # 附件 1 的一方

@@ -15,9 +15,14 @@ def blog_init():
     migrate.init_app(app, db)
     # 引入blog视图
     from app.blog import views as blog
+    from app.admin import views as admin
     app.register_blueprint(blog.bp)
+    app.register_blueprint(admin.bp)
     app.add_url_rule(rule='/', endpoint='index', view_func=blog.index)
+    # 好玩的加
     app.add_url_rule(rule='/QingmingRiversideMap', endpoint='QingmingRiversideMap', view_func=blog.Qingming_Riverside_Map)
+    # 加載效果
+    app.add_url_rule(rule='/loding', endpoint='loding', view_func=blog.loading)
     # 注册模型
     from app.admin import models
     from app.blog import models

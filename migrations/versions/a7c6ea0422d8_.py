@@ -1,8 +1,8 @@
 """empty message
 
-Revision ID: d9307b286cdd
+Revision ID: a7c6ea0422d8
 Revises: 
-Create Date: 2023-12-07 13:34:19.989452
+Create Date: 2023-12-11 22:55:25.454347
 
 """
 from alembic import op
@@ -10,7 +10,7 @@ import sqlalchemy as sa
 
 
 # revision identifiers, used by Alembic.
-revision = 'd9307b286cdd'
+revision = 'a7c6ea0422d8'
 down_revision = None
 branch_labels = None
 depends_on = None
@@ -32,7 +32,8 @@ def upgrade():
     sa.Column('id', sa.Integer(), nullable=False, comment='id主键'),
     sa.Column('add_time', sa.DateTime(), nullable=True, comment='创建时间'),
     sa.Column('update_time', sa.DateTime(), nullable=True, comment='更新时间'),
-    sa.PrimaryKeyConstraint('id')
+    sa.PrimaryKeyConstraint('id'),
+    sa.UniqueConstraint('name')
     )
     op.create_table('message_db',
     sa.Column('content', sa.Text(), nullable=True, comment='留言内容'),
@@ -47,6 +48,7 @@ def upgrade():
     )
     op.create_table('tag_db',
     sa.Column('name', sa.String(length=64), nullable=True, comment='标签名'),
+    sa.Column('color', sa.String(length=32), nullable=True, comment='标签颜色'),
     sa.Column('id', sa.Integer(), nullable=False, comment='id主键'),
     sa.Column('add_time', sa.DateTime(), nullable=True, comment='创建时间'),
     sa.Column('update_time', sa.DateTime(), nullable=True, comment='更新时间'),
@@ -68,6 +70,7 @@ def upgrade():
     sa.Column('title', sa.String(length=256), nullable=True, comment='标题'),
     sa.Column('content_md', sa.Text(), nullable=True, comment='markdown内容'),
     sa.Column('content_html', sa.Text(), nullable=True, comment='html内容'),
+    sa.Column('read_count', sa.Integer(), nullable=True, comment='阅读次数'),
     sa.Column('category_id', sa.Integer(), nullable=True, comment='分类id'),
     sa.Column('user_id', sa.Integer(), nullable=True, comment='用户id'),
     sa.Column('id', sa.Integer(), nullable=False, comment='id主键'),

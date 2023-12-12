@@ -1,0 +1,63 @@
+{% extends 'commons/base.html' %}
+{% block title %}
+    分类管理 - Kkk小站
+{% endblock %}
+{% block main_title %}
+    分类管理
+{% endblock %}
+{% block content %}
+    <div class="layui-container">
+        <button type="button" class="layui-btn" lay-on="prompt">新增分类</button>
+        <table class="layui-hide" id="ID-table-demo-data"></table>
+    </div>
+{% endblock %}
+{% block script %}
+    <script>
+        layui.use('table', function () {
+            var table = layui.table;
+            var layer = layui.layer;
+            var util = layui.util;
+            let $ = layui.$;
+
+            util.on('lay-on', {
+                prompt: () => {
+                    layer.prompt({title: '新增分类', formType: 0, maxlength: 20}, function (value, index, elem) {
+                        if (value !== '') {
+                            $.post('{{ url_for("admin.category_add") }}', {value: value}, res => {
+                                if (res === 'success') {
+                                    console.log(res);
+                                    layer.msg('提交成功', {icon: 7, time: 1500, anim: 6});
+                                    layer.close(index);
+                                    location.reload();
+                                } else {
+                                    layer.msg('数据重复，请重新起名字', {icon: 7, time: 1500, anim: 6});
+                                }
+                            })
+                        } else {
+                            layer.msg('请输入分类名称', {icon: 7, time: 1500, anim: 6});
+                        }
+
+                    });
+                }
+            })
+
+            // 已知数据渲染
+            var inst = table.render({
+                elem: '#ID-table-demo-data',
+                url: '{{ url_for("admin.category_query") }}',
+                cols: [[ //标题栏
+                    {field: 'id', title: '序号', width: 80, sort: true},
+                    {field: 'name', title: '分类名称', width: 160},
+                    {field: 'add_time', title: '创建时间', minWidth: 120},
+                    {field: 'update_time', title: '修改时间', width: 120}
+                ]],
+                data: [],
+                //skin: 'line', // 表格风格
+                //even: true,
+                page: true, // 是否显示分页
+                limits: [5, 10, 15],
+                limit: 5 // 每页默认显示的数量
+            });
+        });
+    </script>
+{% endblock %}

@@ -11,3 +11,6 @@ def index():
 
 def Qingming_Riverside_Map():
     return render_template("QingmingRiversideMap.html")
+
+def loading():
+    return render_template("jiazai.html")

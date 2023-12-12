@@ -1,3 +1,4 @@
+let $ = layui.$;
 var oClockAnalog = {
     aSecond:         [],
     dtDate:          new Date(),

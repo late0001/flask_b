@@ -12,12 +12,6 @@ body {
     /*z-index: 1000;*/
 }
 
-/*body::after {*/
-/*    content: '';*/
-/*    height: 60px; !* .footer 的高度 *!*/
-/*    display: block;*/
-/*}*/
-
 /* 导航栏样式*/
 .header {
     width: 100%;

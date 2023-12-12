@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Kkk小站后台{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for("blog.static",filename='layui/css/layui.css') }}">
+    <script type="text/javascript" src="{{ url_for('blog.static', filename='layui/layui.js') }}"></script>
+    <link rel="stylesheet" href="{{ url_for("admin.static",filename='css/main.css') }}">
+</head>
+<body>
+<script type="text/javascript" src="{{ url_for('blog.static', filename='js/canvas-nest.js') }}" color="18,214,120"
+        opacity="0.7" count="600"></script>
+{% block body %}
+    {% block header %}
+        {#    导航栏     #}
+        <header class="header">
+            <div class="layui-container">
+                <div class="logopic">
+                    <a href="/">
+                        <img src="{{ url_for("blog.static",filename='imgs/headlogo.png') }}" alt="logo">
+                    </a>
+                </div>
+                <a href="/" class="logo">
+                    K_Blog
+                </a>
+                <div class="bg"><span class="shine">{% block main_title %}不断地学习与创新{% endblock %}</span></div>
+
+                <ul class="layui-nav layui-layout-right">
+                    <li class="layui-nav-item">
+                        <a href="{{ url_for("admin.post") }}">文章</a>
+                    </li>
+                    <li class="layui-nav-item">
+                        <a href="#">笔记</a>
+                    </li>
+                    <li class="layui-nav-item">
+                        <a href="{{ url_for("admin.category") }}">分类</a>
+                    </li>
+                    <li class="layui-nav-item">
+                        <a href="{{ url_for("admin.tags") }}">标签</a>
+                    </li>
+                    <li class="layui-nav-item">
+                        <a href="#">评论</a>
+                    </li>
+                    <li class="layui-nav-item">
+                        <a href="#">留言</a>
+                    </li>
+
+                    <li class="layui-nav-item header_avata">
+                        <a>
+                            <img src="{{ url_for('blog.static',filename='imgs/1.png') }}" alt="">
+                        </a>
+                        <dl class="layui-nav-child">
+                            <dd><a href="javascript:;">小站概要</a></dd>
+                            <dd><a href="javascript:;">系统设置</a></dd>
+                            <hr>
+                            <dd style="text-align: center;"><a href="">退出</a></dd>
+                        </dl>
+                    </li>
+                </ul>
+            </div>
+        </header>
+    {% endblock header %}
+    {% block content %}
+    {% endblock %}
+    {% block footer %}
+        <footer class="footer">
+            <p>Copyright &nbsp;&copy;&nbsp; 2023&nbsp;&nbsp;KkD</p>
+        </footer>
+    {% endblock %}
+{% endblock body %}
+{% block script %}
+
+{% endblock %}
+
+</body>
+
+</html>
