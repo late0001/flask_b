@@ -211,3 +211,24 @@ audio{
 .head_form .layui-col-md8{
     padding-left: 0;
 }
+
+/*-------------封面图片选择css--------------*/
+.clickable-image {
+    height: 100px;
+    width: 100px;
+    margin: 8px;
+    border-radius: 8px;
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.clickable-image:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.3);
+    border-color: #3498db;
+    background: linear-gradient(45deg, #3498db, #8e44ad);
+}
+
+.select_cover{
+    border: 2px solid #3498db;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.3)
+}

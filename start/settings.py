@@ -1,4 +1,5 @@
 from pathlib import Path
+
 """项目配置"""
 # 开启调试
 DEBUG = True

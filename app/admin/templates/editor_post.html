@@ -9,14 +9,21 @@
     <link rel="stylesheet" href="{{ url_for('admin.static', filename='editor/latest/toastui-editor.min.css') }}">
     <link rel="stylesheet" href="{{ url_for('admin.static', filename='editor/latest/prism.min.css') }}">
     <link rel="stylesheet" href="{{ url_for('admin.static', filename='editor/latest/tui-color-picker.min.css') }}">
-    <link rel="stylesheet" href="{{ url_for('admin.static', filename='editor/latest/toastui-editor-plugin-color-syntax.min.css') }}">
-    <link rel="stylesheet" href="{{ url_for('admin.static', filename='editor/latest/toastui-editor-plugin-code-syntax-highlight.min.css') }}">
-    <script type="text/javascript" src="{{ url_for('admin.static', filename='editor/latest/tui-color-picker.min.js') }}"></script>
-    <script type="text/javascript" src="{{ url_for('admin.static', filename='editor/latest/toastui-editor-plugin-color-syntax.min.js') }}"></script>
-    <script type="text/javascript" src="{{ url_for('admin.static', filename='editor/latest/toastui-editor-all.min.js') }}"></script>
-    <script type="text/javascript" src="{{ url_for('admin.static', filename='editor/latest/toastui-editor-plugin-color-syntax.min.js') }}"></script>
+    <link rel="stylesheet"
+          href="{{ url_for('admin.static', filename='editor/latest/toastui-editor-plugin-color-syntax.min.css') }}">
+    <link rel="stylesheet"
+          href="{{ url_for('admin.static', filename='editor/latest/toastui-editor-plugin-code-syntax-highlight.min.css') }}">
+    <script type="text/javascript"
+            src="{{ url_for('admin.static', filename='editor/latest/tui-color-picker.min.js') }}"></script>
+    <script type="text/javascript"
+            src="{{ url_for('admin.static', filename='editor/latest/toastui-editor-plugin-color-syntax.min.js') }}"></script>
+    <script type="text/javascript"
+            src="{{ url_for('admin.static', filename='editor/latest/toastui-editor-all.min.js') }}"></script>
+    <script type="text/javascript"
+            src="{{ url_for('admin.static', filename='editor/latest/toastui-editor-plugin-color-syntax.min.js') }}"></script>
     <script type="text/javascript" src="{{ url_for('admin.static', filename='editor/latest/zh-cn.js') }}"></script>
-    <script type="text/javascript" src="{{ url_for('admin.static', filename='editor/latest/toastui-editor-plugin-code-syntax-highlight-all.min.js') }}"></script>
+    <script type="text/javascript"
+            src="{{ url_for('admin.static', filename='editor/latest/toastui-editor-plugin-code-syntax-highlight-all.min.js') }}"></script>
 {% endblock %}
 
 {% block content %}
@@ -56,6 +63,10 @@
                     {% endfor %}
                 </div>
             </div>
+            <div class="layui-form-item">
+                <label class="layui-form-label">选择封面</label>
+                <div class="layui-input-block" id="img_list"></div>
+            </div>
 
             <div style="display: flex;justify-content: flex-end; padding:0 30px 30px 0">
                 <button type="button" lay-filter="publish" lay-submit class="layui-btn layui-bg-blue">发布文章</button>
@@ -82,7 +93,7 @@
             theme: 'dark',
             initialEditType: 'markdown',
             language: 'zh-CN',   // 设置语言为中文
-            plugins: [codeSyntaxHighlight,colorSyntax],
+            plugins: [codeSyntaxHighlight, colorSyntax],
             hooks: {
                 addImageBlobHook: (blob, callback) => {
                     console.log(blob)
@@ -95,8 +106,8 @@
             }
 
         });
-        let img_list = [];
 
+        let img_list = [];
         function uploadImage(imageBlob, successCallback, errorCallback) {
             let formData = new FormData();
             let $ = layui.$;
@@ -129,6 +140,7 @@
             let layer = layui.layer;
             let util = layui.util;
             let form = layui.form;
+            let cover;
 
             util.on('lay-on', {
                 'test-page-custom': () => {
@@ -140,15 +152,35 @@
                     }
                     layer.open({
                         type: 1,
-                        area: ['600px', 'auto'],
+                        area: ['600px', ''],
                         resize: false,
                         shadeClose: true,
                         title: '发布文章',
-                        offset: 'auto',
+                        offset: '150px',
                         content: $('#post-template').html(),
-                        success: function () {
+                        success: function (layero, index, that) {
                             // 对弹层中的表单进行初始化渲染
                             form.render();
+
+                            const imageContainer = $('#img_list');
+                            // 渲染已选图片
+                            img_list.forEach((img, index) => {
+                                const imgElement = $('<img alt="" src="">').attr('src', img.url).addClass('clickable-image')
+                                // 监听图片点击事件
+                                imgElement.click(() => {
+                                    imgElement.siblings('img').removeClass('select_cover')
+                                    imgElement.addClass('select_cover');
+                                    cover = img.url
+                                })
+
+                                imageContainer.append(imgElement)
+                            })
+                            // 重新计算高度
+                            let box_height = Math.ceil(img_list.length / 3) * 100 + 250
+                            console.log(Math.ceil(img_list.length / 3))
+                            layero.css('height', `${box_height}px`)
+
+
                             form.on('submit(publish)', function (data) {
                                 let tags = data.field;
                                 let category = form.val('filter-test-layer').category || "{{ category_list[0].id }}";
@@ -160,8 +192,11 @@
                                     tags: JSON.stringify(tags),
                                     html: html,
                                     markdown: markdown,
-                                    img_list: JSON.stringify(img_list)
+                                    img_list: JSON.stringify(img_list),
+                                    cover: cover
                                 }
+
+
                                 $.post('{{ url_for('admin.post_add') }}', form_data, (res) => {
                                         if (res === 'success') {
                                             layer.close(1, () => {

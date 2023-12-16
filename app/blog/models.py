@@ -26,6 +26,7 @@ class Post(BaseModel):
     """ 文章模型 """
     __tablename__ = "post_db"
     title = db.Column(db.String(256), comment='标题')
+    cover = db.Column(db.String(512), comment='文章封面')
     content_md = db.Column(db.Text, comment='markdown内容')
     content_html = db.Column(db.Text, comment='html内容')
     # default=0 默认值

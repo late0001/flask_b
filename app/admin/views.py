@@ -36,10 +36,11 @@ def post_add():
         content_md=form_data['markdown'],
         content_html=form_data['html'],
         category_id=form_data['category'],
-        tags=tags_obj
+        tags=tags_obj,
+        cover=form_data['cover']
     )
-    # db.session.add(post_obj)
-    # db.session.commit()
+    db.session.add(post_obj)
+    db.session.commit()
     return 'success'
 
 @bp.route('/post_query')
