@@ -11,41 +11,32 @@
         <table class="layui-hide" id="ID-table-demo-data"></table>
 
 
-        <div id="add-tag-form" style="display: none">
-            <div class="layui-row">
-                <div class="layui-col-xs6">
-                    <div class="grid-demo grid-demo-bg1">
-                        <div>标签名:</div>
+        <script type="text/html" id="add-tag-form">
+            <form class="layui-form">
+                <div class="layui-form-item">
+                    <label class="layui-form-label">标签名称</label>
+                    <div class="layui-input-inline">
+                        <input type="text" name="tag_name" lay-verify="required" placeholder="请输入标签名称"
+                               autocomplete="off" class="layui-input">
                     </div>
                 </div>
-                <div class="layui-col-xs6">
-                    <div class="grid-demo">
-                        <div>颜色选择:</div>
+                <div class="layui-form-item">
+                    <label class="layui-form-label">标签颜色</label>
+                    <div class="layui-input-inline" style="width: 120px;">
+                        <input type="text" name="tag_color" lay-verify="required" placeholder="请选择颜色" class="layui-input"
+                               id="ID-colorpicker-demo-form-color">
+                    </div>
+                    <div class="layui-inline" style="left: -11px;">
+                        <div id="ID-colorpicker-demo-form"></div>
                     </div>
                 </div>
-            </div>
-
-            <div class="layui-row">
-                <div class="layui-col-xs6">
-                    <div class="grid-demo grid-demo-bg1">
-                        <input type="text" name="tags" placeholder="请输入标签名" class="layui-input">
+                <div class="layui-form-item">
+                    <div class="layui-input-block">
+                        <button class="layui-btn" lay-submit lay-filter="add-tag">确认添加</button>
                     </div>
                 </div>
-                <div class="layui-col-xs6">
-                    <div class="grid-demo">
-                        <div class="layui-input-inline" style="width: 140px;">
-                            <input type="text" name="color" value="" placeholder="请选择颜色" class="layui-input"
-                                   id="ID-colorpicker-demo-form-color">
-                        </div>
-                        <div class="layui-inline" style="left: -11px;">
-                            <div id="ID-colorpicker-demo-form"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-
-        </div>
+            </form>
+        </script>
 
     </div>
 {% endblock %}
@@ -65,31 +56,8 @@
                     layer.open({
                         type: 1,
                         title: '新增标签',
-                        content: $('#add-tag-form'),
+                        content: $('#add-tag-form').html(),
                         area: ['400px', '250px'],
-                        btn: ['确定', '取消'],
-                        btnAlign: 'c',
-                        yes: function (index, layero, that) {
-                            // do something
-                            console.log(index, layero, that);
-                            let tags = $('input[name="tags"]').val();
-                            let colors = $('input[name="color"]').val();
-                            console.log(tags, colors);
-                            if (tags !== '' && colors !== '') {
-                                $.post('{{ url_for('admin.tag_add') }}', {tags: tags, colors: colors}, res => {
-                                    if (res === 'success') {
-                                        console.log({tags: tags, colors: colors});
-                                        layer.msg('提交成功', {icon: 7, time: 1500, anim: 6});
-                                        layer.close(index); // 关闭弹层
-                                        location.reload();
-                                    } else {
-                                        layer.msg('数据重复', {icon: 7, time: 1500, anim: 6});
-                                    }
-                                })
-                            }
-                            layer.msg('请先输入数据', {icon: 7, time: 1500, anim: 6});
-                        },
-
                         success: function (layero, index) {
                             // 渲染颜色选择器
                             colorpicker.render({
@@ -100,33 +68,42 @@
                                 }
                             });
 
+                            // 监听提交
+                            form.on('submit(add-tag)', function (data) {
+                                 $.post('{{ url_for('admin.tag_add') }}', data.field,
+                                    (res) => {
+                                        res === 'success' ? location.reload() : layer.msg('标签已存在，请重新起名字', {icon: 7, time: 1500, anim: 6});
+                                    }
+                                );
+                                layer.close(index);
+                                return false;
+                            });
+
                         }
                     });
+                },
+            })
 
-
-                }
-            });
-
-            // 已知数据渲染
             let inst = table.render({
                 elem: '#ID-table-demo-data',
                 url: '{{ url_for("admin.tags_query") }}',
-                cols: [
-                    [ //标题栏
-                        {field: 'id', title: '序号', width: 120, sort: true},
-                        {field: 'name', title: '标签名称', width: 180},
-                        {field: 'color', title: '标签颜色', width: 180},
-                        {field: 'add_time', title: '创建时间', minWidth: 120},
-                        {field: 'update_time', title: '修改时间', width: 120}
-                    ]
-                ],
+                cols: [[ //标题栏
+                    {field: 'id', title: 'ID', width: 180, sort: true},
+                    {field: 'name', title: '标签名称', width: ''},
+                    {field: 'color', title: '分类颜色', width: 180, templet:(d)=>{
+                             console.log(d.color); // 得到当前行数据
+                            return `<div style="height:100px; width:100%; background-color:${d.color}"></div>`
+                        }},
+                    {field: 'add_time', title: '添加时间', width: 280},
+                    {field: 'update_time', title: '修改时间', width: 280},
+                ]],
+                data: '{{ category_list }}',
                 //skin: 'line', // 表格风格
                 //even: true,
                 page: true, // 是否显示分页
                 limits: [5, 10, 15],
                 limit: 5 // 每页默认显示的数量
             });
-
         });
 
 

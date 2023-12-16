@@ -9,15 +9,14 @@
             默认分类
             <span class="layui-badge layui-bg-gray">2</span>
         </li>
-        <li class="layui-col-md12 layui-col-xs6">
-            <i class="layui-icon">&#xe60a;</i>
-            Linux
-            <span class="layui-badge layui-bg-gray">3</span>
-        </li>
-        <li class="layui-col-md12 layui-col-xs6">
-            <i class="layui-icon">&#xe60a;</i>
-            Flask
-            <span class="layui-badge layui-bg-gray">1</span>
-        </li>
+        {% for category in category_list %}
+            <li class="layui-col-md12 layui-col-xs6">
+                <i class="layui-icon">&#xe60a;</i>
+                {{ category.name }}
+                <span class="layui-badge layui-bg-gray">3</span>
+            </li>
+        {% endfor %}
+
+
     </ul>
 </div>

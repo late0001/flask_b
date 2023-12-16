@@ -6,6 +6,7 @@
     <link rel="stylesheet" href="{{ url_for("blog.static",filename='layui/css/layui.css') }}">
     <script type="text/javascript" src="{{ url_for('blog.static', filename='layui/layui.js') }}"></script>
     <link rel="stylesheet" href="{{ url_for("admin.static",filename='css/main.css') }}">
+    {% block head %}{% endblock %}
 </head>
 <body>
 <script type="text/javascript" src="{{ url_for('blog.static', filename='js/canvas-nest.js') }}" color="18,214,120"
@@ -53,13 +54,14 @@
                             <dd><a href="javascript:;">小站概要</a></dd>
                             <dd><a href="javascript:;">系统设置</a></dd>
                             <hr>
-                            <dd style="text-align: center;"><a href="">退出</a></dd>
+                            <dd style="text-align: center;"><a href="/">退出</a></dd>
                         </dl>
                     </li>
                 </ul>
             </div>
         </header>
     {% endblock header %}
+
     {% block content %}
     {% endblock %}
     {% block footer %}
