@@ -9,6 +9,9 @@
     <orderEntry type="library" name="toastui-editor-plugin-code-syntax-highlight-all" level="application" />
     <orderEntry type="library" name="toastui-editor-plugin-color-syntax" level="application" />
     <orderEntry type="library" name="toastui-editor-all" level="application" />
+    <orderEntry type="library" name="toastui-editor-plugin-chart" level="application" />
+    <orderEntry type="library" name="toastui-chart" level="application" />
+    <orderEntry type="library" name="toastui-editor-plugin-uml" level="application" />
   </component>
   <component name="TemplatesService">
     <option name="TEMPLATE_CONFIGURATION" value="Jinja2" />

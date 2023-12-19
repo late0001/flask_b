@@ -9,7 +9,8 @@
     <script type="text/javascript" src="{{ url_for('blog.static', filename='layui/layui.js') }}"></script>
     <script src="{{ url_for("blog.static",filename='js/prefixfree.min.js') }}"></script>
     <link rel="stylesheet" href="{{ url_for("blog.static",filename='css/main.css') }}">
-
+    {% block head %}
+    {% endblock %}
 
 </head>
 <body>
@@ -73,8 +74,26 @@
     {% endblock %}
 {% endblock body %}
 <script src="{{ url_for("blog.static",filename='js/index.js') }}"></script>
-<script src="{{ url_for("blog.static",filename='js/main.js') }}"></script>
 
+{% block food_sc %}
+
+{% endblock %}
+<script>
+    var playlist = [
+
+        "{{url_for('blog.static',filename='music/test.mp3')}}",
+        "{{url_for('blog.static',filename='music/test2.mp3')}}",
+        "{{url_for('blog.static',filename='music/test3.mp3')}}",
+        "{{url_for('blog.static',filename='music/test4.mp3')}}",
+        "{{url_for('blog.static',filename='music/test5.mp3')}}",
+        "{{url_for('blog.static',filename='music/test6.mp3')}}",
+        "{{url_for('blog.static',filename='music/test7.mp3')}}",
+
+        // 添加更多歌曲路径
+    ];
+
+</script>
+<script src="{{ url_for("blog.static",filename='js/main.js') }}"></script>
 </body>
 
 </html>

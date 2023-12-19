@@ -1,7 +1,7 @@
 from flask import Flask
 from flask_sqlalchemy import SQLAlchemy
 from flask_migrate import Migrate
-
+from utils.filters import FILTERS
 db = SQLAlchemy()
 migrate = Migrate()
 
@@ -9,6 +9,8 @@ migrate = Migrate()
 def blog_init():
     app = Flask(__name__)
     app.config.from_pyfile("settings.py", True)
+    for key, value in FILTERS.items():
+        app.add_template_filter(value, key)
     # 注册数据库
     db.init_app(app)
     # 注册迁移模型
@@ -27,3 +29,4 @@ def blog_init():
     from app.admin import models
     from app.blog import models
     return app
+

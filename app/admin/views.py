@@ -19,7 +19,7 @@ def index():
 
 @bp.route('/post')
 def post():
-    return render_template("post.html")
+    return render_template("posts.html")
 
 
 @bp.route('/post_add', methods=['post'])

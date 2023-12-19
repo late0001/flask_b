@@ -1,3 +1,4 @@
+{# 官方文档 https://nhn.github.io/tui.editor/latest/tutorial-example10-editor-with-table-merged-cell-plugin#}
 {% extends 'commons/base.html' %}
 {% block title %}
     文章管理 - Kkk小站
@@ -13,17 +14,30 @@
           href="{{ url_for('admin.static', filename='editor/latest/toastui-editor-plugin-color-syntax.min.css') }}">
     <link rel="stylesheet"
           href="{{ url_for('admin.static', filename='editor/latest/toastui-editor-plugin-code-syntax-highlight.min.css') }}">
+    <link rel="stylesheet"
+          href="{{ url_for('admin.static', filename='editor/latest/toastui-chart.min.css') }}">
+    <link rel="stylesheet"
+          href="{{ url_for('admin.static', filename='editor/latest/toastui-editor-plugin-table-merged-cell.min.css') }}">
     <script type="text/javascript"
             src="{{ url_for('admin.static', filename='editor/latest/tui-color-picker.min.js') }}"></script>
     <script type="text/javascript"
             src="{{ url_for('admin.static', filename='editor/latest/toastui-editor-plugin-color-syntax.min.js') }}"></script>
     <script type="text/javascript"
+            src="{{ url_for('admin.static', filename='editor/latest/toastui-chart.min.js') }}"></script>
+    <script type="text/javascript"
             src="{{ url_for('admin.static', filename='editor/latest/toastui-editor-all.min.js') }}"></script>
+    <script type="text/javascript"
+            src="{{ url_for('admin.static', filename='editor/latest/toastui-editor-plugin-chart.min.js') }}"></script>
+    <script type="text/javascript"
+            src="{{ url_for('admin.static', filename='editor/latest/toastui-editor-plugin-table-merged-cell.min.js') }}"></script>
     <script type="text/javascript"
             src="{{ url_for('admin.static', filename='editor/latest/toastui-editor-plugin-color-syntax.min.js') }}"></script>
     <script type="text/javascript" src="{{ url_for('admin.static', filename='editor/latest/zh-cn.js') }}"></script>
     <script type="text/javascript"
             src="{{ url_for('admin.static', filename='editor/latest/toastui-editor-plugin-code-syntax-highlight-all.min.js') }}"></script>
+    <script type="text/javascript"
+            src="{{ url_for('admin.static', filename='editor/latest/toastui-editor-plugin-uml.min.js') }}"></script>
+
 {% endblock %}
 
 {% block content %}
@@ -86,6 +100,9 @@
         const plugin = toastui.Editor.plugin;
         const codeSyntaxHighlight = plugin['codeSyntaxHighlight'];
         const colorSyntax = plugin['colorSyntax'];
+        const chart  = plugin['chart'];
+        const tableMergedCell = plugin['tableMergedCell']
+        const uml = plugin['uml']
         const editor = new toastui.Editor({
             el: document.querySelector('#editor'),
             previewStyle: 'vertical',
@@ -93,7 +110,7 @@
             theme: 'dark',
             initialEditType: 'markdown',
             language: 'zh-CN',   // 设置语言为中文
-            plugins: [codeSyntaxHighlight, colorSyntax],
+            plugins: [codeSyntaxHighlight, colorSyntax,chart,tableMergedCell,uml],
             hooks: {
                 addImageBlobHook: (blob, callback) => {
                     console.log(blob)
