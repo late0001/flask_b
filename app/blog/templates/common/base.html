@@ -32,11 +32,12 @@
                 <div class="bg"><span class="shine">不断地学习与创新</span></div>
 
                 <ul class="layui-nav layui-layout-right">
-                    <li class="layui-nav-item"><a href="#">首页</a></li>
-                    <li class="layui-nav-item"><a href="#">归档</a></li>
-                    <li class="layui-nav-item"><a href="#">笔记</a></li>
-                    <li class="layui-nav-item"><a href="#">留言</a></li>
-                    <li class="layui-nav-item"><a href="{{ url_for('admin.index') }}">关于</a></li>
+                    <li class="layui-nav-item"><a href="/">首页</a></li>
+                    <li class="layui-nav-item"><a href="{{ url_for('blog.record') }}">归档</a></li>
+                    <li class="layui-nav-item"><a href="{{ url_for('blog.note') }}">笔记</a></li>
+                    <li class="layui-nav-item"><a href="{{ url_for('blog.message') }}">留言</a></li>
+                    <li class="layui-nav-item"><a href="{{ url_for('blog.about') }}">关于</a></li>
+                    <li class="layui-nav-item"><a href="{{ url_for('admin.category') }}">后台</a></li>
                     <li class="layui-nav-item">
                         <a href="javascript:;">好玩的页面</a>
                         <dl class="layui-nav-child" id="pull_down">

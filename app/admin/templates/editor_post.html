@@ -100,7 +100,7 @@
         const plugin = toastui.Editor.plugin;
         const codeSyntaxHighlight = plugin['codeSyntaxHighlight'];
         const colorSyntax = plugin['colorSyntax'];
-        const chart  = plugin['chart'];
+        const chart = plugin['chart'];
         const tableMergedCell = plugin['tableMergedCell']
         const uml = plugin['uml']
         const editor = new toastui.Editor({
@@ -110,7 +110,7 @@
             theme: 'dark',
             initialEditType: 'markdown',
             language: 'zh-CN',   // 设置语言为中文
-            plugins: [codeSyntaxHighlight, colorSyntax,chart,tableMergedCell,uml],
+            plugins: [codeSyntaxHighlight, colorSyntax, chart, tableMergedCell, uml],
             hooks: {
                 addImageBlobHook: (blob, callback) => {
                     console.log(blob)
@@ -125,6 +125,7 @@
         });
 
         let img_list = [];
+
         function uploadImage(imageBlob, successCallback, errorCallback) {
             let formData = new FormData();
             let $ = layui.$;
@@ -234,7 +235,7 @@
 
             // 监听保存草稿按钮点击事件
             form.on('submit(saveDraft)', (data) => {
-                console.log('保存草稿')
+                console.log('保存草稿');
                 return false;   // 阻止表单跳转
             })
         })

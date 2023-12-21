@@ -1,6 +1,8 @@
 import json
 
 from flask import Blueprint, render_template, request, jsonify, url_for
+
+from app.admin.models import BlogInfo
 from app.blog.models import Category, Tag, Post, Attachment
 from start import db
 from start.settings import BASE_DIR
@@ -42,6 +44,9 @@ def post_add():
     db.session.add(post_obj)
     db.session.commit()
     return 'success'
+
+
+
 
 @bp.route('/post_query')
 def post_query():
@@ -206,3 +211,37 @@ def editor_post():
     category_list = Category.query.all()
     tag_list = Tag.query.all()
     return render_template("editor_post.html", **locals())
+
+@bp.route('/about')
+def about():
+    """
+    关于管理-首页
+    :return:
+    """
+    bloginfo = BlogInfo.query.first()
+    about_me_mk = bloginfo.about_me_mk
+    about_me_html = bloginfo.about_me_html
+    return render_template('abouts.html', **locals())
+
+
+@bp.route('/about_add', methods=['post'])
+def about_add():
+    """
+    关于管理-添加API
+    :return:
+    """
+    form_data = request.form
+    content_md = form_data['markdown'],
+    content_html = form_data['html']
+    # 查询是否已存在记录
+    existing_record = BlogInfo.query.first()
+
+    if existing_record:
+        existing_record.about_me_mk = content_md
+        existing_record.about_me_html = content_html
+    else:
+        about_content = BlogInfo(about_me_mk=content_md, about_me_html=content_html)
+        db.session.add(about_content)
+
+    db.session.commit()
+    return 'success'

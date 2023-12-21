@@ -1,7 +1,7 @@
 from flask import Blueprint, render_template, request, jsonify
 
 from start import db
-from .models import Post, Tag, Category, Comment
+from .models import Post, Tag, Category, Comment, Message
 from .static.ip2region import search_with_file
 
 bp = Blueprint("blog", __name__, url_prefix='/blog', template_folder='templates', static_folder='static')
@@ -150,3 +150,67 @@ def comment_reply():
     db.session.add(comment)
     db.session.commit()
     return 'success'
+
+
+@bp.route('/record')
+def record():
+    """
+    归档页面
+    :return:
+    """
+    posts = Post.query.filter_by(draft_flag=False).order_by(Post.add_time.desc()).all()
+    # ------------侧边数据---------------
+    tag_list = Tag.query.all()
+    category_list = Category.query.all()
+    # ----------------------------------
+    record_list = {}
+    for post in posts:
+        date = str(post.add_time.strftime("%Y-%m"))
+        record_list.setdefault(date, []).append(post)
+
+    return render_template('record.html', **locals())
+
+
+@bp.route('/note')
+def note():
+    """
+    笔记页面
+    :return:
+    """
+    return render_template('note.html')
+
+
+@bp.route('/message')
+def message():
+    """
+    留言页面
+    :return:
+    """
+    messages = Message.query.order_by(Message.add_time.desc()).all()
+    return render_template('message.html', **locals())
+
+
+@bp.route('/message_add', methods=['post'])
+def message_add():
+    form_data = request.form
+    visitor_ip = request.remote_addr
+    visitor_address = search_with_file(visitor_ip)
+    message = Message(
+        content=form_data['comment'],
+        visitor_name=form_data['name'],
+        visitor_email=form_data['email'],
+        visitor_ip=visitor_ip,
+        visitor_address=visitor_address,
+    )
+    db.session.add(message)
+    db.session.commit()
+    return 'success'
+
+
+@bp.route('/about')
+def about():
+    """
+    关于页面
+    :return:
+    """
+    return render_template('about.html')
