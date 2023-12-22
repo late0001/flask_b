@@ -342,6 +342,15 @@ audio {
     color: #909399;
 }
 
+
+.clamp-text {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+
 /*滚动条*/
 ::-webkit-scrollbar {
     width: 6px;

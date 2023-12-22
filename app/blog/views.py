@@ -6,11 +6,13 @@ from .static.ip2region import search_with_file
 
 bp = Blueprint("blog", __name__, url_prefix='/blog', template_folder='templates', static_folder='static')
 
-
-def index():
+@bp.route('/page/<int:curr>')
+def index(curr=1):
     post = Post.query.get(1)
     tag_list = Tag.query.all()
     category_list = Category.query.all()
+    post_pg = Post.query.paginate(page=curr, per_page=5)
+    count = post_pg.total
     print(tag_list)
     # print(post.__dict__)
     return render_template("index.html", **locals())

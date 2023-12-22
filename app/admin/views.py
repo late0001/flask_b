@@ -41,6 +41,9 @@ def post_add():
         tags=tags_obj,
         cover=form_data['cover']
     )
+    img_ids = [i['id'] for i in json.loads(form_data['img_list'])]
+    attachments = Attachment.query.filter(Attachment.id.in_(img_ids)).all()
+    post_obj.attachments.extend(attachments)
     db.session.add(post_obj)
     db.session.commit()
     return 'success'
