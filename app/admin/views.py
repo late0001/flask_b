@@ -3,7 +3,7 @@ import json
 from flask import Blueprint, render_template, request, jsonify, url_for
 
 from app.admin.models import BlogInfo
-from app.blog.models import Category, Tag, Post, Attachment
+from app.blog.models import Category, Tag, Post, Attachment, Note
 from start import db
 from start.settings import BASE_DIR
 
@@ -49,8 +49,6 @@ def post_add():
     return 'success'
 
 
-
-
 @bp.route('/post_query')
 def post_query():
     """
@@ -81,6 +79,7 @@ def post_query():
     }
     return jsonify(data)
 
+
 @bp.route('/upload', methods=['post'])
 def upload():
     """
@@ -96,6 +95,7 @@ def upload():
     db.session.add(attachment)
     db.session.commit()
     return {'id': attachment.id, 'url': url_for('blog.static', filename=f'upload/{name}')}
+
 
 @bp.route('/category')
 def category():
@@ -215,6 +215,7 @@ def editor_post():
     tag_list = Tag.query.all()
     return render_template("editor_post.html", **locals())
 
+
 @bp.route('/about')
 def about():
     """
@@ -248,3 +249,71 @@ def about_add():
 
     db.session.commit()
     return 'success'
+
+
+@bp.route('/note')
+def note():
+    """
+    笔记管理-首页
+    :return:
+    """
+    return render_template('notes.html')
+
+
+@bp.route('/editor_notes')
+def editor_notes():
+    """
+    笔记管理-编辑笔记页
+    :return:
+    """
+    category_list = Category.query.all()
+    tag_list = Tag.query.all()
+    return render_template("editor_notes.html", **locals())
+
+@bp.route('/note_add', methods=['post'])
+def note_add():
+    form_data = request.form
+    tags = json.loads(form_data['tags'])
+    tags_obj = [Tag.query.get(tag_id) for tag_id in list(tags.keys())]
+
+    note_obj = Note(
+        title=form_data['title'],
+        content_md=form_data['markdown'],
+        content_html=form_data['html'],
+        category_id=form_data['category'],
+        tags=tags_obj
+    )
+
+    db.session.add(note_obj)
+    db.session.commit()
+    return 'success'
+
+@bp.route('/note_query')
+def note_query():
+    """
+    笔记管理-查询笔记API
+    :return:
+    """
+    page = request.args.get('page', type=int, default=1)  # 当前页
+    limit = request.args.get('limit', type=int, default=10)  # 一页条数
+    note_pg = Note.query.paginate(page=page, per_page=limit)
+
+    note_list = []
+    for item in note_pg.items:
+        row = {
+            'id': item.id,
+            'title': item.title,
+            'read_count': item.read_count,
+            'category': item.category.name,
+            'add_time': item.add_time.strftime("%Y-%m-%d"),
+            'update_time': item.update_time.strftime("%Y-%m-%d")
+        }
+        note_list.append(row)
+
+    data = {
+        'code': 0,
+        'data': note_list,  # 实际数据
+        'count': note_pg.total,  # 数据总数
+        'msg': ''
+    }
+    return jsonify(data)

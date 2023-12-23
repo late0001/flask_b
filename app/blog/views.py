@@ -1,7 +1,7 @@
 from flask import Blueprint, render_template, request, jsonify
 
 from start import db
-from .models import Post, Tag, Category, Comment, Message
+from .models import Post, Tag, Category, Comment, Message, Note
 from .static.ip2region import search_with_file
 
 bp = Blueprint("blog", __name__, url_prefix='/blog', template_folder='templates', static_folder='static')
@@ -179,7 +179,14 @@ def note():
     笔记页面
     :return:
     """
-    return render_template('note.html')
+    page = request.args.get('page', type=int, default=1)  # 当前页
+    limit = request.args.get('limit', type=int, default=10)  # 一页条数
+    note_pg = Note.query.paginate(page=page, per_page=limit)
+    # ------------侧边数据---------------
+    tag_list = Tag.query.all()
+    category_list = Category.query.all()
+    # ----------------------------------
+    return render_template('note.html',**locals())
 
 
 @bp.route('/message')
