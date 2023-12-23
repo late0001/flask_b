@@ -342,20 +342,20 @@ def note_query():
     return jsonify(data)
 
 
-from werkzeug.security import generate_password_hash
-@bp.route('/register')
-def register():
-    """
-    用户注册临时API
-    :return:
-    """
-    username = ''
-    password = ''
-    password_hash = generate_password_hash(password, method='pbkdf2:sha256:600000')
-    user = User(username=username, password=password_hash)
-    db.session.add(user)
-    db.session.commit()
-    return 'ok'
+# from werkzeug.security import generate_password_hash
+# @bp.route('/register')
+# def register():
+#     """
+#     用户注册临时API
+#     :return:
+#     """
+#     username = ''
+#     password = ''
+#     password_hash = generate_password_hash(password, method='pbkdf2:sha256:600000')
+#     user = User(username=username, password=password_hash)
+#     db.session.add(user)
+#     db.session.commit()
+#     return 'ok'
 
 @login_manager.user_loader
 def load_user(user_id):
