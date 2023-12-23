@@ -58,7 +58,7 @@
                     if (!first) {
                         let word = '{{ word }}'
                         let route = '{{ current_route }}'
-                        window.location.href = `/blog/post_search?word=${word}&page=${obj.curr}`
+                        window.location.href = `/blog/${route}_search?word=${word}&page=${obj.curr}`
                     }
                 }
             });

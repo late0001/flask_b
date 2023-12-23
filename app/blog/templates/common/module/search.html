@@ -17,7 +17,8 @@
             console.log(form);
             form.on('submit(search)', (data) => {
                 let field = data.field;
-                window.location.href = `/blog/post_search?word=${field.word}`
+                let route = '{{ current_route }}' ? '{{ current_route }}' : 'post'
+                window.location.href = `/blog/${route}_search?word=${field.word}`
                 return false; // 阻止默认 form 跳转
             });
         });

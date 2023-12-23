@@ -173,16 +173,18 @@ def record():
 
     return render_template('record.html', **locals())
 
-
+@bp.route('/note/<int:curr>')
 @bp.route('/note')
-def note():
+def note(curr=1):
     """
     笔记页面
     :return:
     """
     page = request.args.get('page', type=int, default=1)  # 当前页
     limit = request.args.get('limit', type=int, default=10)  # 一页条数
-    note_pg = Note.query.paginate(page=page, per_page=limit)
+    note_pg = Note.query.paginate(page=curr, per_page=limit)
+    count = note_pg.total
+    current_route = 'note'
     # ------------侧边数据---------------
     tag_list = Tag.query.all()
     category_list = Category.query.all()
@@ -227,6 +229,7 @@ def about():
 
 
 @bp.route('/post_search')
+@bp.route('/note_search')
 def search():
     """
     文章搜索API
@@ -235,8 +238,11 @@ def search():
     page = request.args.get('page', type=int, default=1)
     limit = request.args.get('limit', type=int, default=5)
     word = request.args.get('word')
-
-    base_query = Post.query.filter(or_(Post.title.ilike(f"%{word}%"), Post.content_md.ilike(f"%{word}%")))
+    current_route = request.url_rule.rule.split('/')[-1].split('_')[0]
+    if current_route == 'note':
+        base_query = Note.query.filter(or_(Note.title.ilike(f"%{word}%"), Note.content_md.ilike(f"%{word}%")))
+    else:
+        base_query = Post.query.filter(or_(Post.title.ilike(f"%{word}%"), Post.content_md.ilike(f"%{word}%")))
 
     post_pg = base_query.paginate(page=page, per_page=limit)
     count = post_pg.total
