@@ -1,4 +1,5 @@
 from flask import Blueprint, render_template, request, jsonify
+from sqlalchemy import or_
 
 from start import db
 from .models import Post, Tag, Category, Comment, Message, Note
@@ -223,3 +224,24 @@ def about():
     :return:
     """
     return render_template('about.html')
+
+
+@bp.route('/post_search')
+def search():
+    """
+    文章搜索API
+    :return:
+    """
+    page = request.args.get('page', type=int, default=1)
+    limit = request.args.get('limit', type=int, default=5)
+    word = request.args.get('word')
+
+    base_query = Post.query.filter(or_(Post.title.ilike(f"%{word}%"), Post.content_md.ilike(f"%{word}%")))
+
+    post_pg = base_query.paginate(page=page, per_page=limit)
+    count = post_pg.total
+    # ------------侧边数据---------------
+    tag_list = Tag.query.all()
+    category_list = Category.query.all()
+    # ----------------------------------
+    return render_template('search.html', **locals())
