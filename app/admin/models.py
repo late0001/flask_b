@@ -1,6 +1,6 @@
 from start import db
 from datetime import datetime
-
+from flask_login import UserMixin
 
 class BaseModel(db.Model):
     """基类模型"""
@@ -10,7 +10,7 @@ class BaseModel(db.Model):
     update_time = db.Column(db.DateTime, default=datetime.now(), onupdate=datetime.now(), comment='更新时间')
 
 
-class User(BaseModel):
+class User(UserMixin,BaseModel):
     """用户表"""
     __tablename__ = "user_db"
     username = db.Column(db.String(64), unique=True, comment='用户名')
