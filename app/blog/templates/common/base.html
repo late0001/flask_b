@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kkk网站</title>
     <link rel="stylesheet" href="{{ url_for("blog.static",filename='layui/css/layui.css') }}">
     <link rel="stylesheet" href="{{ url_for("blog.static",filename='css/style.css') }}">
 
@@ -29,23 +30,24 @@
                 <a href="/" class="logo">
                     K_Blog
                 </a>
-                <div class="bg"><span class="shine">不断地学习与创新</span></div>
+                <span class="shine">不断地学习</span>
+{#                <div class="bg"><span class="shine">不断地学习与创新</span></div>#}
+
 
                 <ul class="layui-nav layui-layout-right">
-                    <li class="layui-nav-item"><a href="/">首页</a></li>
-                    <li class="layui-nav-item"><a href="{{ url_for('blog.record') }}">归档</a></li>
-                    <li class="layui-nav-item"><a href="{{ url_for('blog.note') }}">笔记</a></li>
-                    <li class="layui-nav-item"><a href="{{ url_for('blog.message') }}">留言</a></li>
-                    <li class="layui-nav-item"><a href="{{ url_for('blog.about') }}">关于</a></li>
-                    <li class="layui-nav-item"><a href="{{ url_for('admin.category') }}">后台</a></li>
-                    <li class="layui-nav-item">
+                    <li class="layui-nav-item layui-hide-xs"><a href="/">首页</a></li>
+                    <li class="layui-nav-item layui-hide-xs"><a href="{{ url_for('blog.record') }}">归档</a></li>
+                    <li class="layui-nav-item layui-hide-xs"><a href="{{ url_for('blog.note') }}">笔记</a></li>
+                    <li class="layui-nav-item layui-hide-xs"><a href="{{ url_for('blog.message') }}">留言</a></li>
+                    <li class="layui-nav-item layui-hide-xs"><a href="{{ url_for('blog.about') }}">关于</a></li>
+                    <li class="layui-nav-item layui-hide-xs">
                         <a href="javascript:;">好玩的页面</a>
                         <dl class="layui-nav-child" id="pull_down">
                             <dd><a href="/loding">清明上河图</a></dd>
                             <dd><a href="javascript:;">待添加</a></dd>
                         </dl>
                     </li>
-                    <li class="layui-nav-item">
+                    <li class="layui-nav-item layui-hide-xs">
                         <a href="javascript:;"><i class="layui-icon layui-icon-music"></i>音乐</a>
                         <dl class="layui-nav-child" id="pull_down">
                             <dd><a href="javascript:;" onclick="playRandom()">随机播放</a></dd>
@@ -62,15 +64,32 @@
                             </dd>
                         </dl>
                     </li>
+
+                    <li class="layui-nav-item layui-hide-sm">
+                        <a href="javascript:;">
+                            <i class="layui-icon" style="font-size: 20px;"></i>
+                        <i class="layui-icon layui-icon-down layui-nav-more"></i></a>
+                        <dl class="layui-nav-child layui-anim layui-anim-upbit">
+                            <dd><a href="/">首页</a></dd>
+                            <dd><a href="/blog/record">归档</a></dd>
+                            <dd><a href="/blog/note">笔记</a></dd>
+                            <dd><a href="/blog/message">留言</a></dd>
+                            <dd><a href="/blog/about">关于</a></dd>
+                        </dl>
+                    </li>
                 </ul>
             </div>
         </header>
     {% endblock header %}
+
     {% block content %}
     {% endblock %}
+
     {% block footer %}
         <footer class="footer">
-            <p>Copyright &nbsp;&copy;&nbsp; 2023&nbsp;&nbsp;KkD</p>
+            <p>Copyright &nbsp;&copy;&nbsp; 2023&nbsp;&nbsp;KkD ICP:<a href="https://beian.miit.gov.cn/" target="_blank" style="color: white">
+                陕ICP备2024021640号-1</a></p>
+
         </footer>
     {% endblock %}
 {% endblock body %}

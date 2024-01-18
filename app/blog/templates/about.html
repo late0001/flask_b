@@ -1,1 +1,15 @@
 {% extends 'common/base.html' %}
+
+{% block content %}
+    <div class="layui-container">
+        <div class="background_about">
+            <div class="about_title">关于我</div>
+            <div class="about_text">{{ aboue_me | remove_html_tags }}</div>
+        </div>
+
+    </div>
+
+{% endblock %}
+{% block food_sc %}
+
+{% endblock %}

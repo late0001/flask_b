@@ -4,16 +4,13 @@
         文章分类
     </h3>
     <ul class="layui-row layui-col-space5">
-        <li class="layui-col-md12 layui-col-xs6">
-            <i class="layui-icon">&#xe60a;</i>
-            默认分类
-            <span class="layui-badge layui-bg-gray">2</span>
-        </li>
+
         {% for category in category_list %}
             <li class="layui-col-md12 layui-col-xs6">
                 <i class="layui-icon">&#xe60a;</i>
-                {{ category.name }}
-                <span class="layui-badge layui-bg-gray">3</span>
+                <a href="{{ url_for("blog.category",categorys_id=category.id) }}">{{ category.name }}</a>
+
+{#                <span class="layui-badge layui-bg-gray">3</span>#}
             </li>
         {% endfor %}
 

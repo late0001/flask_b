@@ -4,11 +4,10 @@ from flask import Blueprint, render_template, request, jsonify, url_for, redirec
 
 from app.admin.models import BlogInfo, User
 from app.blog.models import Category, Tag, Post, Attachment, Note
-from start import db,login_manager
+from start import db, login_manager, csrf
 from start.settings import BASE_DIR
 from flask_login import login_user, login_required, logout_user
 from werkzeug.security import check_password_hash
-
 
 bp = Blueprint("admin", __name__, url_prefix='/kkkk_admins', template_folder='templates', static_folder='static')
 
@@ -29,6 +28,7 @@ def post():
     return render_template("posts.html")
 
 
+@csrf.exempt
 @bp.route('/post_add', methods=['post'])
 @login_required
 def post_add():
@@ -52,6 +52,65 @@ def post_add():
     post_obj.attachments.extend(attachments)
     db.session.add(post_obj)
     db.session.commit()
+    return 'success'
+
+
+@bp.route('/delete_post', methods=['delete'])
+@login_required
+def delete_post():
+    """
+    文章管理-删除文章API
+    :return:
+    """
+    post_id = request.form['id']
+    post_ = Post.query.get(post_id)
+    db.session.delete(post_)
+    db.session.commit()
+    return 'success'
+
+
+modify_id = 0
+
+
+@bp.route('/modify_post', methods=['post'])
+@login_required
+def modify_post():
+    """
+    文章管理-修改文章api
+    :return:
+    """
+    post_id = request.form['id']
+    global modify_id
+    modify_id = post_id
+    return 'success'
+
+
+@bp.route('post_modify')
+@login_required
+def post_modify():
+    """
+    文章管理-修改文章
+    :return:
+    """
+    post_ = Post.query.get(modify_id)
+    mk_txt = post_.content_md
+    return render_template("post_modify.html", **locals())
+
+
+@bp.route('modify_Submit', methods=['post'])
+@login_required
+def modify_Submit():
+    """
+    文章管理-修改提交
+    :return:
+    """
+    form_data = request.form.to_dict()
+    print(form_data)
+    posts = Post.query.get(modify_id)
+    posts.content_md = form_data['markdown']
+    posts.content_html = form_data['html']
+    db.session.commit()
+
     return 'success'
 
 
@@ -87,6 +146,7 @@ def post_query():
     return jsonify(data)
 
 
+@csrf.exempt
 @bp.route('/upload', methods=['post'])
 @login_required
 def upload():
@@ -115,6 +175,7 @@ def category():
     return render_template("category.html")
 
 
+@csrf.exempt
 @bp.route('/category_add', methods=['post'])
 @login_required
 def category_add():
@@ -171,6 +232,7 @@ def tags():
     return render_template("tags.html")
 
 
+@csrf.exempt
 @bp.route('/tag_add', methods=['post'])
 @login_required
 def tag_add():
@@ -239,11 +301,14 @@ def about():
     :return:
     """
     bloginfo = BlogInfo.query.first()
-    about_me_mk = bloginfo.about_me_mk
-    about_me_html = bloginfo.about_me_html
-    return render_template('abouts.html', **locals())
+    if bloginfo:
+        about_me_mk = bloginfo.about_me_mk
+        about_me_html = bloginfo.about_me_html
+        return render_template('abouts.html', **locals())
+    return render_template('abouts.html')
 
 
+@csrf.exempt
 @bp.route('/about_add', methods=['post'])
 @login_required
 def about_add():
@@ -290,6 +355,7 @@ def editor_notes():
     return render_template("editor_notes.html", **locals())
 
 
+@csrf.exempt
 @bp.route('/note_add', methods=['post'])
 @login_required
 def note_add():
@@ -349,8 +415,8 @@ def note_query():
 #     用户注册临时API
 #     :return:
 #     """
-#     username = ''
-#     password = ''
+#     username = 'sums'
+#     password = 'wk2018250'
 #     password_hash = generate_password_hash(password, method='pbkdf2:sha256:600000')
 #     user = User(username=username, password=password_hash)
 #     db.session.add(user)
@@ -360,6 +426,7 @@ def note_query():
 @login_manager.user_loader
 def load_user(user_id):
     return User.query.get(int(user_id))
+
 
 @bp.route('/login', methods=['post', 'get'])
 def login():
@@ -372,5 +439,5 @@ def login():
     if user and check_password_hash(user.password, password):
         print(check_password_hash(user.password, password))
         login_user(user)
-        return redirect(url_for('admin.index'))
-    return '账号或密码错误'
+        return redirect(url_for('admin.post'))
+    return render_template("login_error.html")

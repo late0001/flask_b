@@ -1,17 +1,22 @@
 from flask import Blueprint, render_template, request, jsonify
 from sqlalchemy import or_
 
-from start import db
+from start import db, csrf
 from .models import Post, Tag, Category, Comment, Message, Note
 from .static.ip2region import search_with_file
+from ..admin.models import BlogInfo
 
 bp = Blueprint("blog", __name__, url_prefix='/blog', template_folder='templates', static_folder='static')
+
 
 @bp.route('/page/<int:curr>')
 def index(curr=1):
     post = Post.query.get(1)
+    # ---------------------------------
     tag_list = Tag.query.all()
     category_list = Category.query.all()
+    new_post = Post.query.paginate(page=1, per_page=5)
+    # ---------------------------------
     post_pg = Post.query.paginate(page=curr, per_page=5)
     count = post_pg.total
     print(tag_list)
@@ -106,6 +111,7 @@ def post_query():
     return jsonify(data)
 
 
+@csrf.exempt
 @bp.route('/comment_add', methods=['post'])
 def comment_add():
     """
@@ -128,6 +134,7 @@ def comment_add():
     return 'success'
 
 
+@csrf.exempt
 @bp.route('/comment_reply', methods=['post'])
 def comment_reply():
     """
@@ -165,6 +172,7 @@ def record():
     # ------------侧边数据---------------
     tag_list = Tag.query.all()
     category_list = Category.query.all()
+    new_post = Post.query.paginate(page=1, per_page=5)
     # ----------------------------------
     record_list = {}
     for post in posts:
@@ -172,6 +180,7 @@ def record():
         record_list.setdefault(date, []).append(post)
 
     return render_template('record.html', **locals())
+
 
 @bp.route('/note/<int:curr>')
 @bp.route('/note')
@@ -188,8 +197,9 @@ def note(curr=1):
     # ------------侧边数据---------------
     tag_list = Tag.query.all()
     category_list = Category.query.all()
+    new_post = Post.query.paginate(page=1, per_page=5)
     # ----------------------------------
-    return render_template('note.html',**locals())
+    return render_template('note.html', **locals())
 
 
 @bp.route('/message')
@@ -202,6 +212,7 @@ def message():
     return render_template('message.html', **locals())
 
 
+@csrf.exempt
 @bp.route('/message_add', methods=['post'])
 def message_add():
     form_data = request.form
@@ -225,7 +236,9 @@ def about():
     关于页面
     :return:
     """
-    return render_template('about.html')
+    blog_info = BlogInfo.query.first()
+    aboue_me = blog_info.about_me_html
+    return render_template('about.html', **locals())
 
 
 @bp.route('/post_search')
@@ -249,5 +262,17 @@ def search():
     # ------------侧边数据---------------
     tag_list = Tag.query.all()
     category_list = Category.query.all()
+    new_post = Post.query.paginate(page=1, per_page=5)
     # ----------------------------------
     return render_template('search.html', **locals())
+
+
+@bp.route("/category/<categorys_id>")
+def category(categorys_id):
+    category_post = Post.query.filter(Post.category_id == categorys_id).all()
+    # ------------侧边数据---------------
+    tag_list = Tag.query.all()
+    category_list = Category.query.all()
+    new_post = Post.query.paginate(page=1, per_page=5)
+    # ----------------------------------
+    return render_template("category_posts.html", **locals())

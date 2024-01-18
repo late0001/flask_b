@@ -1,8 +1,8 @@
 """empty message
 
-Revision ID: 54bb7298d3cd
+Revision ID: 53e495cf844b
 Revises: 
-Create Date: 2023-12-16 15:22:03.722910
+Create Date: 2023-12-30 13:47:24.853249
 
 """
 from alembic import op
@@ -10,7 +10,7 @@ import sqlalchemy as sa
 
 
 # revision identifiers, used by Alembic.
-revision = '54bb7298d3cd'
+revision = '53e495cf844b'
 down_revision = None
 branch_labels = None
 depends_on = None
@@ -21,7 +21,8 @@ def upgrade():
     op.create_table('bloginfo_db',
     sa.Column('title', sa.String(length=64), nullable=True, comment='网站标题'),
     sa.Column('subtitle', sa.String(length=64), nullable=True, comment='网站副标题'),
-    sa.Column('about_me', sa.Text(), nullable=True, comment='关于我'),
+    sa.Column('about_me_mk', sa.Text(), nullable=True, comment='关于我mk格式'),
+    sa.Column('about_me_html', sa.Text(), nullable=True, comment='关于我html格式'),
     sa.Column('id', sa.Integer(), nullable=False, comment='id主键'),
     sa.Column('add_time', sa.DateTime(), nullable=True, comment='创建时间'),
     sa.Column('update_time', sa.DateTime(), nullable=True, comment='更新时间'),

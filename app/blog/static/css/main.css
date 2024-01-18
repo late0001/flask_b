@@ -130,6 +130,11 @@ audio {
     transform: scale(1.2);
 }
 
+
+.layui-hide-sm a {
+    color: #4e4e4e !important;
+}
+
 /* ------------ 底部样式 ------------ */
 .footer {
     width: 100%;
@@ -139,7 +144,7 @@ audio {
     background-color: #227eaa;
     text-align: center;
     margin-top: 25px;
-    position: relative;
+    /*position: absolute;*/
     bottom: 0;
     /*z-index: 100;*/
 }
@@ -610,4 +615,33 @@ padding-right: 60px;
 
 .record-list li a {
     color: #227eaa;
+}
+
+.background_about{
+    width: 70%;
+    height: 1000px;
+    margin: 0 auto;
+    background-image: url('../imgs/980.jpg');
+    background-repeat:no-repeat;
+    background-position: top center;
+    background-size: 100% 100%;
+    position: relative;
+}
+.about_text{
+    width: 60%;
+    height: 800px;
+    position: absolute;
+    left: 150px;
+    top: 280px;
+    font-size: 20px;
+    font-style: italic;
+}
+.about_title{
+    width: 50%;
+    height: 800px;
+    position: absolute;
+    left: 45%;
+    top: 150px;
+    font-size: 28px;
+    color: #12caea;
 }

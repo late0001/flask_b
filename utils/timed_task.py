@@ -4,13 +4,12 @@ import requests
 
 def my_job():
     print("开始执行爬虫任务...")
-    url = 'https://cn.bing.com/hp/api/model?mkt=zh-cn'
+    url = 'https://cn.bing.com/hp/api/model?mkt=zh-CN&mkt=zh-CN'
     response = requests.get(url=url)
     imgs = response.json()['MediaContents'][0]['ImageContent']['Image']['Url']
-    ur = 'https://cn.bing.com'
-    urls = ur + imgs
+    print(imgs)
     # 获取图片的二进制内容
-    bing_bg_img = requests.get(urls).content
+    bing_bg_img = requests.get(imgs).content
     # 获取当前项目的根
     base_dir = Path(__file__).resolve().parent.parent
     # 保存图片
