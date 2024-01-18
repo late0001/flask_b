@@ -6,7 +6,7 @@ from utils.timed_task import my_job
 DEBUG = True
 
 SQLALCHEMY_DATABASE_URI = 'mysql://root:wk201825@127.0.0.1:3306/blog_db?charset=utf8mb4'
-
+# SQLALCHEMY_DATABASE_URI = 'mysql://root:wk2018250.@127.0.0.1:3306/blog_db?charset=utf8mb4'
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 

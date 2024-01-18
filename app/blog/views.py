@@ -55,6 +55,12 @@ def get_replies(comment_id, reply_target_name=None):
 def post(post_id):
     post = Post.query.get(post_id)
 
+    # ------------侧边数据---------------
+    tag_list = Tag.query.all()
+    category_list = Category.query.all()
+    new_post = Post.query.paginate(page=1, per_page=5)
+    # ----------------------------------
+
     tag_list = Tag.query.all()
     if post is None:
         return render_template('error.html')
@@ -269,10 +275,29 @@ def search():
 
 @bp.route("/category/<categorys_id>")
 def category(categorys_id):
+    """
+    文章分类详情
+    :param categorys_id:
+    :return:
+    """
     category_post = Post.query.filter(Post.category_id == categorys_id).all()
+
     # ------------侧边数据---------------
     tag_list = Tag.query.all()
     category_list = Category.query.all()
     new_post = Post.query.paginate(page=1, per_page=5)
     # ----------------------------------
     return render_template("category_posts.html", **locals())
+
+
+@bp.route("/tagss/<tag_id>")
+def tagss(tag_id):
+    tags = Tag.query.get(tag_id).posts
+    print(tags)
+    # ------------侧边数据---------------
+    tag_list = Tag.query.all()
+    category_list = Category.query.all()
+    new_post = Post.query.paginate(page=1, per_page=5)
+    # ----------------------------------
+    return render_template("Label_details.html",**locals())
+

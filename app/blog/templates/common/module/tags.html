@@ -5,7 +5,7 @@
     </h3>
     <div>
         {% for tag in tag_list %}
-            <a class="layui-btn layui-btn-xs layui-btn-primary" href="#" style="color: {{ tag.color }}">{{ tag.name }}</a>
+            <a class="layui-btn layui-btn-xs layui-btn-primary" href="{{ url_for("blog.tagss",tag_id=tag.id) }}" style="color: {{ tag.color }}">{{ tag.name }}</a>
         {% endfor %}
     </div>
 </div>

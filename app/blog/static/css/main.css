@@ -158,14 +158,14 @@ audio {
 }
 
 .layui-container {
-    min-height: 1200px;
+    min-height: 1330px;
 }
 
 /*-----------搜索框-----------*/
 .side-search {
     background-color: #fff;
     box-sizing: border-box;
-    padding: 10px 20px;
+    padding: 10px 10px;
     border-radius: 5px;
     margin-bottom: 15px;
     min-height: 40px;

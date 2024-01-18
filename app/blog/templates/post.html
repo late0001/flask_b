@@ -7,11 +7,68 @@
     <script type="text/javascript"
             src="{{ url_for('blog.static', filename='prism/plugins/line-numbers/prism-line-numbers.min.js') }}"></script>
     <meta name="referrer" content="no-referrer"/>
+    <style>
+        #toc {
+            border: 1px solid #ddd;
+            padding: 10px;
+            {#position: fixed;#}
+        {#background-color: white;#}{#width: 220px;#} max-height: 80vh; /* 最大高度不超过视口高度的 80% */
+            overflow-y: auto;
+        }
+
+        #toc ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        #toc li {
+            margin-bottom: 10px;
+        }
+
+        .toc-number {
+            margin-right: 5px;
+        }
+
+        /* 默认样式 */
+        @media screen and (min-width: 600px) {
+            #toc {
+                position: fixed;
+                background-color: white;
+                width: 220px;
+            }
+            #co{
+                position:relative;
+                margin: 0 50px 0 240px;
+            }
+        }
+
+        /* 响应式样式，小屏幕时全屏显示 */
+        @media screen and (max-width: 600px) {
+            #toc {
+                display: none;
+            }
+            #co{
+                margin: 0;
+            }
+
+        }
+
+        /* ------------ layui重写 ------------ */
+
+        @media screen and (min-width: 1400px) {
+            .layui-container {
+                width: 1400px !important;
+            }
+        }
+    </style>
 {% endblock %}}
 
 {% block content %}
     <div class="layui-container">
-        <div class="layui-row layui-col-space15">
+        <div id="toc">
+            <p style="color: #00a9ff">目录:</p>
+        </div>
+        <div class="layui-row layui-col-space15" id="co">
             {# 中心区内容 #}
             <div class="layui-col-md9">
                 <div class="post-card">
@@ -45,6 +102,7 @@
                             </span>
                         </div>
                     </div>
+
                     <div class="post_content">
                         {{ post.content_html| safe }}
                     </div>
@@ -94,6 +152,74 @@
             // 自定义固定条
             util.fixbar({
                 bgcolor: '#b0bbc0',
+            });
+        });
+    </script>
+
+    <script>
+        // 获取文章中的标题元素
+        const headings = document.querySelectorAll('.post_content h1, .post_content h2, .post_content h3, .post_content h4, .post_content h5, .post_content h6');
+
+        // 生成目录
+        const tocContainer = document.getElementById('toc');
+        const tocList = document.createElement('ul');
+        const counters = [0, 0, 0, 0, 0, 0];
+
+        headings.forEach((heading, index) => {
+            const listItem = document.createElement('li');
+            const link = document.createElement('a');
+
+            // 创建锚点并设置链接目标
+            const anchor = document.createElement('a');
+            anchor.setAttribute('id', `toc-${index}`);
+            heading.parentNode.insertBefore(anchor, heading);
+            link.setAttribute('href', `#toc-${index}`);
+            link.addEventListener('click', (event) => {
+                event.preventDefault();
+                anchor.scrollIntoView({behavior: 'smooth'});
+            });
+
+            // 将标题文本作为链接文本
+            link.textContent = heading.textContent;
+
+            // 计算缩进值和序号
+            const level = parseInt(heading.tagName[1]) - 1;
+            counters[level]++;
+            for (let i = level + 1; i < counters.length; i++) {
+                counters[i] = 0;
+            }
+            const indentValue = level * 15;
+            listItem.style.marginLeft = `${indentValue}px`;
+            const numberText = counters.slice(0, level + 1).filter(num => num !== 0).join('.');
+            listItem.innerHTML = `<span class="toc-number">${numberText}.........</span>`;
+
+
+            // 将链接添加到列表项
+            listItem.appendChild(link);
+
+            // 将列表项添加到目录列表
+            tocList.appendChild(listItem);
+        });
+
+        // 将目录列表添加到目录容器
+        tocContainer.appendChild(tocList);
+    </script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // 获取目录元素
+            const toc = document.getElementById('toc');
+
+            // 计算目录的初始位置
+            const initialOffset = toc.offsetTop;
+
+            // 监听滚动事件
+            window.addEventListener('scroll', function () {
+                // 计算滚动距离
+                const scrollDistance = window.scrollY;
+
+                // 动态调整目录位置
+                toc.style.top = Math.max(initialOffset - scrollDistance, 0) + 'px';
             });
         });
     </script>
