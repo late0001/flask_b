@@ -34,6 +34,10 @@
 
 ## 搭建步骤
 
+步骤若有不全，请参考[基于flask的个人博客项目从0到1-CSDN博客](https://blog.csdn.net/qq_63188936/article/details/135939161)
+
+
+
 ### 1.选择一个服务器
 
 在某云购买服务器，初始化系统，最好是ubantu的，接下来都是基于ubantu来讲的。
@@ -255,6 +259,14 @@ apt-get install libmysqlclient-dev
 
 ```
 pip list
+```
+
+* 初始化mysql
+
+```
+flask_blog/start/settings.py
+
+SQLALCHEMY_DATABASE_URI = 'mysql://root(账号):密码@127.0.0.1:3306/blog_db(数据库名)?charset=utf8mb4'
 ```
 
 
