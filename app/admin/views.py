@@ -8,6 +8,7 @@ from start import db, login_manager, csrf
 from start.settings import BASE_DIR
 from flask_login import login_user, login_required, logout_user
 from werkzeug.security import check_password_hash
+import os
 
 bp = Blueprint("admin", __name__, url_prefix='/kkkk_admins', template_folder='templates', static_folder='static')
 
@@ -55,6 +56,21 @@ def post_add():
     return 'success'
 
 
+def delete_image(relative_path):
+    try:
+        # 将相对路径转换为绝对路径
+        absolute_path = os.path.abspath(relative_path)
+        # 检查文件是否存在
+        if os.path.exists(absolute_path):
+            # 删除文件
+            os.remove(absolute_path)
+            print(f"成功删除文件：{absolute_path}")
+        else:
+            print(f"文件不存在：{absolute_path}")
+    except Exception as e:
+        print(f"发生错误：{e}")
+
+
 @bp.route('/delete_post', methods=['delete'])
 @login_required
 def delete_post():
@@ -64,6 +80,12 @@ def delete_post():
     """
     post_id = request.form['id']
     post_ = Post.query.get(post_id)
+    if post_:
+        post_.tags = []
+    img = Attachment.query.filter_by(post_id=post_id).all()
+    for i in img:
+        delete_image(i.file_path)
+        db.session.delete(i)
     db.session.delete(post_)
     db.session.commit()
     return 'success'
@@ -72,28 +94,17 @@ def delete_post():
 modify_id = 0
 
 
-@bp.route('/modify_post', methods=['post'])
+@bp.route('post_modify/<int:post_id>')
 @login_required
-def modify_post():
-    """
-    文章管理-修改文章api
-    :return:
-    """
-    post_id = request.form['id']
-    global modify_id
-    modify_id = post_id
-    return 'success'
-
-
-@bp.route('post_modify')
-@login_required
-def post_modify():
+def post_modify(post_id):
     """
     文章管理-修改文章
     :return:
     """
-    post_ = Post.query.get(modify_id)
+    print(post_id)
+    post_ = Post.query.get(post_id)
     mk_txt = post_.content_md
+    print(mk_txt)
     return render_template("post_modify.html", **locals())
 
 
@@ -415,8 +426,8 @@ def note_query():
 #     用户注册临时API
 #     :return:
 #     """
-#     username = 'sums'
-#     password = 'wk2018250'
+#     username = ''
+#     password = ''
 #     password_hash = generate_password_hash(password, method='pbkdf2:sha256:600000')
 #     user = User(username=username, password=password_hash)
 #     db.session.add(user)

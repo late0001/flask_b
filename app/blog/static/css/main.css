@@ -256,15 +256,14 @@ audio {
     box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.1);
 }
 
-.side-categorys ul {
+.side-categorys ul{
     overflow: hidden;
 }
-
-.side-categorys ul li {
+.side-categorys ul li{
     padding: 5px 0;
 }
 
-.side-categorys ul span {
+.side-categorys ul span{
     float: right;
 }
 
@@ -402,7 +401,7 @@ body::-webkit-scrollbar-thumb {
 }
 
 /*恢复默认ul,ol样式（layui默认将该样式清除了）*/
-.post-content ul, .post-content ol {
+.post_content ul, .post_content ol {
     display: block;
     margin-inline-start: 0px;
     margin-inline-end: 0px;
@@ -410,7 +409,7 @@ body::-webkit-scrollbar-thumb {
 }
 
 /*显示li小圆点（layui默认将该样式清除了）*/
-.post-content li {
+.post_content li {
     list-style: unset;
 }
 

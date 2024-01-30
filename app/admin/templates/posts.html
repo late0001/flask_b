@@ -64,17 +64,8 @@
                 // 根据不同的事件名进行相应的操作
                 switch (obj.event) { // 对应模板元素中的 lay-event 属性值
                     case 'edit':
-                        $.ajax({
-                            type: 'post',
-                            url: '{{ url_for("admin.modify_post") }}',
-                            data: {id: itemId, csrf_token: '{{ csrf_token() }}'},
-                            success: (res) => {
-                                window.location.href = "{{ url_for('admin.post_modify') }}";
-                            },
-                            error: (error) => {
-                                console.log(error)
-                            }
-                        });
+                        let url = "/kkkk_admins/post_modify/" + itemId;
+                        window.location.href = url;
                         break;
                     case 'delete':
                         $.ajax({
