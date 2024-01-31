@@ -1,4 +1,5 @@
 import json
+from datetime import datetime
 
 from flask import Blueprint, render_template, request, jsonify, url_for, redirect
 
@@ -11,7 +12,7 @@ from werkzeug.security import check_password_hash
 import os
 
 bp = Blueprint("admin", __name__, url_prefix='/kkkk_admins', template_folder='templates', static_folder='static')
-
+result = 'woxiangyaofei' # 注册参数
 
 @bp.route('/')
 @login_required
@@ -120,6 +121,7 @@ def modify_Submit():
     posts = Post.query.get(modify_id)
     posts.content_md = form_data['markdown']
     posts.content_html = form_data['html']
+    posts.update_time = datetime.utcnow()
     db.session.commit()
 
     return 'success'
@@ -419,20 +421,28 @@ def note_query():
     return jsonify(data)
 
 
-# from werkzeug.security import generate_password_hash
-# @bp.route('/register')
-# def register():
-#     """
-#     用户注册临时API
-#     :return:
-#     """
-#     username = ''
-#     password = ''
-#     password_hash = generate_password_hash(password, method='pbkdf2:sha256:600000')
-#     user = User(username=username, password=password_hash)
-#     db.session.add(user)
-#     db.session.commit()
-#     return 'ok'
+from werkzeug.security import generate_password_hash
+@bp.route('/register', methods=['post'])
+def register():
+    """
+    用户注册临时API
+    :return:
+    """
+
+    username = request.form['zhuce_name']
+    password = request.form['zhuce_mima']
+    canshu = request.form['zhuce_canshu']
+    print(username,password,canshu)
+    if canshu == result:
+        username = username
+        password = password
+        password_hash = generate_password_hash(password, method='pbkdf2:sha256:600000')
+        user = User(username=username, password=password_hash)
+        db.session.add(user)
+        db.session.commit()
+        return 'ok'
+    else:
+        return "参数错误"
 
 @login_manager.user_loader
 def load_user(user_id):
@@ -442,13 +452,15 @@ def load_user(user_id):
 @bp.route('/login', methods=['post', 'get'])
 def login():
     if request.method == 'GET':
-        return render_template('login.html')
+        return render_template('login2.html')
 
     username = request.form['username']
     password = request.form['password']
     user = User.query.filter_by(username=username).first()
     if user and check_password_hash(user.password, password):
         print(check_password_hash(user.password, password))
+        user.last_login = datetime.utcnow()
+        db.session.commit()
         login_user(user)
         return redirect(url_for('admin.post'))
     return render_template("login_error.html")

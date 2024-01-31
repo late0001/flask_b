@@ -34,7 +34,7 @@
 
 ## 搭建步骤
 
-步骤若有不全，请参考[基于flask的个人博客项目从0到1-CSDN博客](https://blog.csdn.net/qq_63188936/article/details/135939161)
+步骤若有不全，请参考[基于flask的个人博客项目从0到1-CSDN博客](https://blog.csdn.net/qq_63188936/article/details/135939161)(互补)
 
 
 
