@@ -12,7 +12,7 @@ from werkzeug.security import check_password_hash
 import os
 
 bp = Blueprint("admin", __name__, url_prefix='/kkkk_admins', template_folder='templates', static_folder='static')
-result = 'woxiangyaofei' # 注册参数
+result = 'xiangaoxindiwuxiaoxue' # 注册参数
 
 @bp.route('/')
 @login_required
@@ -422,7 +422,9 @@ def note_query():
 
 
 from werkzeug.security import generate_password_hash
-@bp.route('/register', methods=['post'])
+@csrf.exempt
+@login_required
+@bp.route('/register',methods=['post'])
 def register():
     """
     用户注册临时API
@@ -453,7 +455,6 @@ def load_user(user_id):
 def login():
     if request.method == 'GET':
         return render_template('login2.html')
-
     username = request.form['username']
     password = request.form['password']
     user = User.query.filter_by(username=username).first()

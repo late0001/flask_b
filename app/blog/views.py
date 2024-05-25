@@ -1,5 +1,5 @@
 from flask import Blueprint, render_template, request, jsonify
-from sqlalchemy import or_
+from sqlalchemy import or_,text
 
 from start import db, csrf
 from .models import Post, Tag, Category, Comment, Message, Note
@@ -15,7 +15,7 @@ def index(curr=1):
     # ---------------------------------
     tag_list = Tag.query.all()
     category_list = Category.query.all()
-    new_post = Post.query.paginate(page=1, per_page=5)
+    new_post = Post.query.order_by(Post.id.desc()).paginate(page=1, per_page=5)
     # ---------------------------------
     post_pg = Post.query.paginate(page=curr, per_page=5)
     count = post_pg.total
@@ -58,7 +58,7 @@ def post(post_id):
     # ------------侧边数据---------------
     tag_list = Tag.query.all()
     category_list = Category.query.all()
-    new_post = Post.query.paginate(page=1, per_page=5)
+    new_post = Post.query.order_by(Post.id.desc()).paginate(page=1, per_page=5)
     # ----------------------------------
 
     tag_list = Tag.query.all()
@@ -94,7 +94,7 @@ def post(post_id):
 def post_query():
     page = request.args.get('page', type=int, default=1)  # 当前页
     limit = request.args.get('limit', type=int, default=10)  # 一页条数
-    post_pg = Post.query.paginate(page=page, per_page=limit)
+    post_pg = Post.query.order_by(Post.id.desc()).paginate(page=page, per_page=limit)
 
     post_list = []
     for item in post_pg.items:
@@ -178,7 +178,7 @@ def record():
     # ------------侧边数据---------------
     tag_list = Tag.query.all()
     category_list = Category.query.all()
-    new_post = Post.query.paginate(page=1, per_page=5)
+    new_post = Post.query.order_by(Post.id.desc()).paginate(page=1, per_page=5)
     # ----------------------------------
     record_list = {}
     for post in posts:
@@ -203,7 +203,7 @@ def note(curr=1):
     # ------------侧边数据---------------
     tag_list = Tag.query.all()
     category_list = Category.query.all()
-    new_post = Post.query.paginate(page=1, per_page=5)
+    new_post = Post.query.order_by(Post.id.desc()).paginate(page=1, per_page=5)
     # ----------------------------------
     return render_template('note.html', **locals())
 
@@ -268,7 +268,7 @@ def search():
     # ------------侧边数据---------------
     tag_list = Tag.query.all()
     category_list = Category.query.all()
-    new_post = Post.query.paginate(page=1, per_page=5)
+    new_post = Post.query.order_by(Post.id.desc()).paginate(page=1, per_page=5)
     # ----------------------------------
     return render_template('search.html', **locals())
 
@@ -285,7 +285,7 @@ def category(categorys_id):
     # ------------侧边数据---------------
     tag_list = Tag.query.all()
     category_list = Category.query.all()
-    new_post = Post.query.paginate(page=1, per_page=5)
+    new_post = Post.query.order_by(Post.id.desc()).paginate(page=1, per_page=5)
     # ----------------------------------
     return render_template("category_posts.html", **locals())
 
@@ -297,7 +297,7 @@ def tagss(tag_id):
     # ------------侧边数据---------------
     tag_list = Tag.query.all()
     category_list = Category.query.all()
-    new_post = Post.query.paginate(page=1, per_page=5)
+    new_post = Post.query.order_by(Post.id.desc()).paginate(page=1, per_page=5)
     # ----------------------------------
     return render_template("Label_details.html",**locals())
 

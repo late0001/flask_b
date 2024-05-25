@@ -141,7 +141,10 @@
                 contentType: false,
                 success: function (data) {
                     if (data.url !== '') {
-                        img_list.push(data)
+                        if (img_list.length < 9) {
+                            img_list.push(data);
+                        }
+
                         successCallback(data.url);
                     } else {
                         errorCallback('图片上传失败');
