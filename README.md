@@ -674,11 +674,11 @@ pkill -f uwsgi -9
 
 购买一个域名，查看域名(需要等待注册局审核才可进行下一步，十几分钟就行)，开始解析
 
-![](G:\flask_blog\imgs\yumiongjiexi.jpg)
+![](imgs/yumiongjiexi.jpg)
 
 解析完之后便有最后两行记录
 
-![](G:\flask_blog\imgs\2024-01-30_15-36-25.jpg)
+![](imgs/2024-01-30_15-36-25.jpg)
 
 
 
