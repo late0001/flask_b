@@ -3,18 +3,6 @@ var audio = document.createElement('audio');
 audio.controls = 'controls';
 audio.preload = 'auto';
 
-// 定义歌曲列表
-// var playlist = [
-//     // {{url_for('blog.static',filename='music/test.mp3')}},
-//     'blog/static/music/test.mp3',
-//     'blog/static/music/test2.mp3',
-//     'blog/static/music/test3.mp3',
-//     'blog/static/music/test4.mp3',
-//     'blog/static/music/test5.mp3',
-//     'blog/static/music/test6.mp3',
-//     'blog/static/music/test7.mp3',
-//     // 添加更多歌曲路径
-// ];
 
 // 当前播放的歌曲索引
 var currentSongIndex = 0;

@@ -42,15 +42,8 @@
                 </div>
             </div>
             {# 右边侧边栏 #}
-            <div class="layui-col-md3">
-                <div style="height:800px; width: 100%;">
-                    {% include 'common/module/search.html' %}
-                    {% include 'common/module/my_info.html' %}
-                    {% include 'common/module/clock.html' %}
-                    {% include 'common/module/categorys.html' %}
-                    {% include 'common/module/recent_posts.html' %}
-                    {% include 'common/module/tags.html' %}
-                </div>
+            <div class="layui-col-md3" id="youce_my">
+                {% include 'common/sidebar.html' %}
             </div>
         </div>
     </div>
@@ -71,8 +64,6 @@ layui.use(function(){
             // 首次不执行
             if (!first) {
                 window.location.href = `/blog/page/${obj.curr}`
-                console.log(obj.curr)
-                console.log(obj.limit)
             }
         }
     });

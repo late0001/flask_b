@@ -161,6 +161,12 @@ audio {
     min-height: 1330px;
 }
 
+/*---------------------------*/
+@media screen and (max-width: 480px) {
+  #youce_my {
+    display: none;
+  }
+}
 /*-----------搜索框-----------*/
 .side-search {
     background-color: #fff;
