@@ -361,6 +361,48 @@ audio {
 }
 
 
+#img_title{
+    width: 30%;
+    height: 130px;
+    display: inline-block;
+    float: left;
+    position: relative;
+    top: 5px;
+    transition: all 0.6s;    //设置动画执行的时间为0.6s
+    cursor: pointer; // 设置鼠标悬停时的样式
+    border: 1px solid #ccc;
+    border-radius: 10px; // 设置圆角
+    overflow: hidden; // 隐藏溢出的内容
+}
+#img_title:hover{
+    transform: scale(1.1);    //设置鼠标悬停时图片放大1.1倍
+}
+#post_alls
+{
+    display: inline-block;
+    width: 68%;
+    position: relative;
+    left: 8px;
+
+}
+.post-msg1
+{
+    padding: 10px 5px 7px;
+    display: inline-block;
+    width: 100%;
+
+}
+.post-msg1 > span {
+    padding-right: 25px;
+}
+.post-msg1 .post-info, i {
+    color: #b9a8a8;
+}
+
+.post-msg1 .author {
+    color: #909399;
+}
+
 /*滚动条*/
 ::-webkit-scrollbar {
     width: 6px;

@@ -434,7 +434,6 @@ def register():
     username = request.form['zhuce_name']
     password = request.form['zhuce_mima']
     canshu = request.form['zhuce_canshu']
-    print(username,password,canshu)
     if canshu == result:
         username = username
         password = password
